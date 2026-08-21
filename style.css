@@ -5,7 +5,9 @@
   --text: #1a1a1a;
   --muted: #666666;
   --rule: #e5e5e5;
-  --accent: #7c5cff;
+  --accent: #0A7075;
+  --brand: #024143;
+  --brand-mint: #7EDDB4;
   --surface: #fafafa;
   --warn-bg: #fff8e7;
   --warn-line: #f59e0b;
@@ -19,12 +21,14 @@
     --text: #ececf0;
     --muted: #9a9aa5;
     --rule: #26272e;
-    --accent: #a48fff;
+    --accent: #2E9A9E;
+    --brand: #2E9A9E;
+    --brand-mint: #7EDDB4;
     --surface: #16171d;
     --warn-bg: #2a2113;
     --warn-line: #f59e0b;
-    --good-bg: #12241a;
-    --good-line: #22c55e;
+    --good-bg: #0f2a24;
+    --good-line: #7EDDB4;
   }
 }
 
@@ -54,9 +58,42 @@ body {
 }
 
 .site-nav .brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
   font-weight: 700;
-  color: var(--text);
+  font-size: 17px;
+  letter-spacing: -0.01em;
+  color: var(--brand);
   margin-right: auto;
+}
+
+.site-nav .brand:hover { text-decoration: none; }
+
+.site-nav .brand img {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  display: block;
+}
+
+.masthead {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.masthead img {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  display: block;
+}
+
+.masthead h1 {
+  color: var(--brand);
+  margin: 0;
 }
 
 h1 {
@@ -164,6 +201,7 @@ a:hover { text-decoration: underline; }
 
 .card strong {
   display: block;
+  color: var(--brand);
   font-size: 17px;
   margin-bottom: 4px;
 }

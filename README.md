@@ -27,11 +27,15 @@ URLs never change, so nothing in App Store Connect needs touching.
 When you change the Privacy Policy or Terms, update the `Last updated` date at
 the top of that file in the same commit.
 
+Support address across all pages: **nsgmobileapps@gmail.com** (matches the
+Send Feedback flow in the app).
+
 ## Files
 
 - `index.html` — landing page linking the other three
 - `privacy.html` — privacy policy
 - `terms.html` — terms & conditions
 - `support.html` — support page and FAQ
-- `style.css` — shared stylesheet (light + dark)
+- `style.css` — shared stylesheet (light + dark), brand palette from the app icon
+- `logo.png`, `apple-touch-icon.png`, `favicon.png` — generated from `xpensy/assets/icon.png`
 - `.nojekyll` — serves files as-is, skipping Jekyll processing
