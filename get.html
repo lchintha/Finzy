@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="description" content="Get Finzy — a private, offline-first expense tracker. Opens the App Store on iPhone and iPad, Google Play on Android." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Get Finzy</title>
+  <link rel="icon" type="image/png" href="favicon.png?v=2" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2" />
+  <meta name="theme-color" content="#024143" />
+
+  <!-- This URL gets pasted into messaging apps, so it needs a link preview. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Finzy — Spending Tracker" />
+  <meta property="og:description" content="Log what you spend in seconds. Private, offline-first, no ads." />
+  <meta property="og:url" content="https://lchintha.github.io/Finzy/get.html" />
+  <meta property="og:image" content="https://lchintha.github.io/Finzy/logo.png" />
+  <meta name="twitter:card" content="summary" />
+
+  <link rel="stylesheet" href="style.css" />
+
+  <script>
+  /*
+   * Sends each visitor to their own store. Runs in <head> so the redirect
+   * fires before the page paints — the markup below is the landing page for
+   * desktop visitors, and the fallback whenever detection or the jump fails.
+   */
+  (function () {
+    var IOS = "https://apps.apple.com/us/app/finzy-spending-tracker/id6804288916";
+    var ANDROID = "https://play.google.com/store/apps/details?id=com.lchintha.xpensy";
+
+    var ua = navigator.userAgent || "";
+    var isAndroid = /android/i.test(ua);
+    // iPadOS 13+ reports a Mac user agent; the touch-point count is the only
+    // reliable thing separating a real Mac from an iPad.
+    var isIOS = /iPad|iPhone|iPod/.test(ua) ||
+                (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+
+    // Desktop and anything unrecognised: no guess, let them pick.
+    var target = isAndroid ? ANDROID : (isIOS ? IOS : null);
+    if (!target) return;
+
+    // ?stay renders the page without redirecting — for checking it yourself.
+    if (/[?&]stay(&|=|$)/.test(location.search)) return;
+
+    // Leaving for the store and coming back re-enters this page. Without this
+    // guard it would bounce straight out again and the visitor could never
+    // get back to a browser tab they can use.
+    try {
+      if (sessionStorage.getItem("finzy-store-redirect")) return;
+      sessionStorage.setItem("finzy-store-redirect", "1");
+    } catch (e) {
+      // Private mode blocks storage; one redirect is still better than none.
+    }
+
+    document.documentElement.className += " redirecting";
+    // replace() rather than href: the visitor should never have to press back
+    // twice to escape this page.
+    location.replace(target);
+  })();
+  </script>
+</head>
+<body>
+
+  <nav class="site-nav">
+    <a class="brand" href="index.html"><img src="logo.png" alt="" width="26" height="26" />Finzy</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+    <a href="support.html">Support</a>
+    <a href="get.html">Get the app</a>
+  </nav>
+
+  <div class="masthead">
+    <img src="logo.png" alt="Finzy app icon" width="64" height="64" />
+    <h1>Get Finzy</h1>
+  </div>
+  <p class="last-updated">A private, offline-first expense tracker for iOS and Android.</p>
+
+  <p>Log what you spend in seconds — say it, scan the receipt, or tap it in — and see exactly where your month went. Your data stays on your device, and the app works with no signal at all.</p>
+
+  <div class="store-buttons">
+    <a class="store-btn" href="https://apps.apple.com/us/app/finzy-spending-tracker/id6804288916">
+      <img src="appstore-badge.png" alt="Download Finzy on the App Store" width="540" height="177" />
+    </a>
+    <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.lchintha.xpensy">
+      <img src="googleplay-badge.png" alt="Get Finzy on Google Play" width="540" height="177" />
+    </a>
+  </div>
+
+  <p class="redirect-note">Opening your app store… If nothing happens, choose your platform above.</p>
+
+  <noscript>
+    <p class="redirect-note" style="display:block">Choose your platform above to install Finzy.</p>
+  </noscript>
+
+  <footer>
+    Finzy · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="support.html">Support</a>
+  </footer>
+
+</body>
+</html>

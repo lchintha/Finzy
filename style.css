@@ -77,6 +77,22 @@ body {
   display: block;
 }
 
+/* Four links plus the wordmark cannot share one row on a phone. Rather than
+   letting the last link strand itself under the brand, give the brand its own
+   row so the links stay together as one group. */
+@media (max-width: 460px) {
+  .site-nav {
+    gap: 14px;
+    font-size: 14px;
+  }
+
+  .site-nav .brand {
+    flex: 1 0 100%;
+    margin-right: 0;
+    margin-bottom: 2px;
+  }
+}
+
 .masthead {
   display: flex;
   align-items: center;
@@ -180,7 +196,9 @@ a:hover { text-decoration: underline; }
 
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  /* 260px so the four cards settle into 2x2 inside the 760px body rather than
+     leaving one stranded on a row of its own. */
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 16px;
   margin: 28px 0 8px;
 }
@@ -221,3 +239,36 @@ footer {
 }
 
 footer a { color: var(--muted); }
+
+/* Store buttons — get.html */
+
+.store-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 32px 0 8px;
+}
+
+/* The official store badges carry their own artwork and outline, so the link
+   is just the image — no card around it. Both badges render at the same size,
+   which Apple's guidelines require when they appear together. */
+.store-btn {
+  display: block;
+  line-height: 0;
+}
+
+.store-btn:hover {
+  opacity: 0.85;
+  text-decoration: none;
+}
+
+.store-btn img {
+  display: block;
+  width: 220px;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Only shown once the redirect is actually under way. */
+.redirect-note { display: none; color: var(--muted); font-size: 14px; margin-top: 18px; }
+.redirecting .redirect-note { display: block; }
