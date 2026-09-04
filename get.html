@@ -74,16 +74,14 @@
     /*
      * Hand off with the store's own URL scheme, not the https link.
      * Navigating this document to apps.apple.com gets consumed by the App
-     * Store app and leaves the tab on a blank page with no history entry —
-     * that white screen is what you came back to. itms-apps:// and market://
-     * open the store app *without* navigating away, so the browser still has
-     * this page waiting when you return.
+     * Store app and leaves the tab on a blank page with no history entry.
+     * itms-apps:// and market:// open the store app *without* navigating away,
+     * so the browser still has this page when you return.
      *
-     * There is deliberately no timed fallback to the https listing. iOS does
-     * not reliably fire visibilitychange when Safari hands off to the App
-     * Store, so a timer meant for "no store app on this device" fired on
-     * ordinary phones too and opened the store a second time. The badges below
-     * are the fallback, and the note points at them.
+     * No timed fallback to the https listing: iOS does not reliably fire
+     * visibilitychange when Safari hands off, so a timer meant for "no store
+     * app on this device" fired on ordinary phones too and opened the store
+     * twice. The badges below are the fallback, and the note points at them.
      */
     document.addEventListener("visibilitychange", function () {
       // Back from the store: drop the "opening..." line so this reads as the
@@ -93,7 +91,31 @@
       }
     });
 
-    location.href = target.app;
+    // Idempotent: whichever trigger below gets there first wins, so the store
+    // can never be opened twice.
+    var handedOff = false;
+    function handOff() {
+      if (handedOff) return;
+      handedOff = true;
+      location.href = target.app;
+    }
+
+    /*
+     * Wait for a painted frame before handing off. Doing it inline from <head>
+     * started the navigation while the body was still parsing, so Safari never
+     * rendered this document — coming back from the App Store showed a blank
+     * tab until you reloaded. Two rAFs guarantee one real paint; the timeout
+     * covers rAF being throttled (a backgrounded tab never paints).
+     */
+    function whenPainted() {
+      requestAnimationFrame(function () {
+        requestAnimationFrame(handOff);
+      });
+      setTimeout(handOff, 600);
+    }
+
+    if (document.readyState === "complete") whenPainted();
+    else window.addEventListener("load", whenPainted);
   })();
   </script>
 </head>
