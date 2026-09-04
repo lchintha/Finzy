@@ -28,13 +28,23 @@
 
   <script>
   /*
-   * Sends each visitor to their own store. Runs in <head> so the redirect
-   * fires before the page paints — the markup below is the landing page for
-   * desktop visitors, and the fallback whenever detection or the jump fails.
+   * Sends each visitor to their own store. Runs in <head> so the hand-off
+   * starts before the page paints — the markup below is the landing page for
+   * desktop visitors, and what everyone comes back to afterwards.
    */
   (function () {
-    var IOS = "https://apps.apple.com/us/app/finzy-spending-tracker/id6804288916";
-    var ANDROID = "https://play.google.com/store/apps/details?id=com.lchintha.xpensy";
+    // Two URLs per platform. The app scheme is what we open; the https link is
+    // the fallback for a device with no store app, and what the badges use.
+    var STORE = {
+      ios: {
+        app: "itms-apps://apps.apple.com/us/app/finzy-spending-tracker/id6804288916",
+        web: "https://apps.apple.com/us/app/finzy-spending-tracker/id6804288916"
+      },
+      android: {
+        app: "market://details?id=com.lchintha.xpensy",
+        web: "https://play.google.com/store/apps/details?id=com.lchintha.xpensy"
+      }
+    };
 
     var ua = navigator.userAgent || "";
     var isAndroid = /android/i.test(ua);
@@ -44,26 +54,51 @@
                 (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
 
     // Desktop and anything unrecognised: no guess, let them pick.
-    var target = isAndroid ? ANDROID : (isIOS ? IOS : null);
+    var target = isAndroid ? STORE.android : (isIOS ? STORE.ios : null);
     if (!target) return;
 
     // ?stay renders the page without redirecting — for checking it yourself.
     if (/[?&]stay(&|=|$)/.test(location.search)) return;
 
-    // Leaving for the store and coming back re-enters this page. Without this
-    // guard it would bounce straight out again and the visitor could never
-    // get back to a browser tab they can use.
+    // A reload or a second visit in the same session should not fire again.
     try {
       if (sessionStorage.getItem("finzy-store-redirect")) return;
       sessionStorage.setItem("finzy-store-redirect", "1");
     } catch (e) {
-      // Private mode blocks storage; one redirect is still better than none.
+      // Private mode blocks storage; one hand-off is still better than none.
     }
 
-    document.documentElement.className += " redirecting";
-    // replace() rather than href: the visitor should never have to press back
-    // twice to escape this page.
-    location.replace(target);
+    var root = document.documentElement;
+    root.className += " redirecting";
+
+    /*
+     * Hand off with the store's own URL scheme, not the https link.
+     * Navigating this document to apps.apple.com gets consumed by the App
+     * Store app and leaves the tab on a blank page with no history entry —
+     * that white screen is what you came back to. itms-apps:// and market://
+     * open the store app *without* navigating away, so the browser still has
+     * this page waiting when you return.
+     */
+    var fallback = setTimeout(function () {
+      // Still visible after a beat means nothing took the hand-off — no store
+      // app on this device, so the web listing is the right destination.
+      if (document.hidden) return;
+      location.replace(target.web);
+    }, 1500);
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) {
+        // The store app is open. Cancel the fallback so it cannot fire and
+        // navigate the page out from under the visitor while they are away.
+        clearTimeout(fallback);
+      } else {
+        // Back from the store: drop the "opening..." line so this reads as the
+        // ordinary landing page rather than a hand-off still in progress.
+        root.className = root.className.replace(/\bredirecting\b/g, "");
+      }
+    });
+
+    location.href = target.app;
   })();
   </script>
 </head>
