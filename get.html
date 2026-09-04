@@ -98,7 +98,44 @@
       if (handedOff) return;
       handedOff = true;
       location.href = target.app;
+      /*
+       * Assigning an app scheme leaves a navigation pending that never
+       * resolves — the OS takes the URL, the browser goes on waiting for a
+       * document that will never arrive. While it is in flight Safari ignores
+       * taps on the links below and the page looks frozen. Aborting it once
+       * the OS has had the URL frees the page without cancelling the hand-off.
+       */
+      setTimeout(function () {
+        if (window.stop) window.stop();
+      }, 300);
+
+      /*
+       * If they tap Cancel on the "Open in App Store?" dialog they are staying
+       * here, so stop claiming a hand-off is under way. Nobody who actually
+       * left sees this — their page is hidden, and coming back clears it too.
+       */
+      setTimeout(function () {
+        root.className = root.className.replace(/\bredirecting\b/g, "");
+      }, 2000);
     }
+
+    /*
+     * Cancelling that dialog leaves the abandoned navigation attached to this
+     * document, and Safari then swallows ordinary link taps — every link on
+     * the page looks dead. Once a hand-off has been attempted, drive link
+     * navigation ourselves so a tap always goes somewhere. Capture phase, so
+     * this runs before the default that is being swallowed.
+     */
+    document.addEventListener("click", function (e) {
+      if (!handedOff || e.defaultPrevented) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+      var el = e.target;
+      while (el && el.nodeName !== "A") el = el.parentNode;
+      if (!el || !el.href || el.target === "_blank") return;
+      e.preventDefault();
+      if (window.stop) window.stop();
+      location.assign(el.href);
+    }, true);
 
     /*
      * Wait for a painted frame before handing off. Doing it inline from <head>
