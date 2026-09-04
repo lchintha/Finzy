@@ -78,22 +78,17 @@
      * that white screen is what you came back to. itms-apps:// and market://
      * open the store app *without* navigating away, so the browser still has
      * this page waiting when you return.
+     *
+     * There is deliberately no timed fallback to the https listing. iOS does
+     * not reliably fire visibilitychange when Safari hands off to the App
+     * Store, so a timer meant for "no store app on this device" fired on
+     * ordinary phones too and opened the store a second time. The badges below
+     * are the fallback, and the note points at them.
      */
-    var fallback = setTimeout(function () {
-      // Still visible after a beat means nothing took the hand-off — no store
-      // app on this device, so the web listing is the right destination.
-      if (document.hidden) return;
-      location.replace(target.web);
-    }, 1500);
-
     document.addEventListener("visibilitychange", function () {
-      if (document.hidden) {
-        // The store app is open. Cancel the fallback so it cannot fire and
-        // navigate the page out from under the visitor while they are away.
-        clearTimeout(fallback);
-      } else {
-        // Back from the store: drop the "opening..." line so this reads as the
-        // ordinary landing page rather than a hand-off still in progress.
+      // Back from the store: drop the "opening..." line so this reads as the
+      // ordinary landing page rather than a hand-off still in progress.
+      if (!document.hidden) {
         root.className = root.className.replace(/\bredirecting\b/g, "");
       }
     });
