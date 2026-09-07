@@ -7,17 +7,17 @@
   <title>Get Finzy</title>
   <link rel="icon" type="image/png" href="favicon.png?v=2" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2" />
-  <meta name="theme-color" content="#024143" />
+  <meta name="theme-color" content="#ffffff" />
 
   <!-- This URL gets pasted into messaging apps, so it needs a link preview. -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Finzy — Spending Tracker" />
   <meta property="og:description" content="Log what you spend in seconds. Private, offline-first, no ads." />
-  <meta property="og:url" content="https://lchintha.github.io/Finzy/get.html" />
+  <meta property="og:url" content="https://usefinzy.com/get.html" />
   <!-- Full-bleed 1024px icon. logo.png (128px) was too small: iOS sizes an
        undersized og:image inside a white plate instead of filling the slot,
        which is where the white border around the icon came from. -->
-  <meta property="og:image" content="https://lchintha.github.io/Finzy/share-card.png" />
+  <meta property="og:image" content="https://usefinzy.com/share-card.png" />
   <meta property="og:image:width" content="1024" />
   <meta property="og:image:height" content="1024" />
   <meta property="og:image:alt" content="Finzy app icon" />
@@ -156,15 +156,18 @@
   })();
   </script>
 </head>
-<body>
+<body class="doc">
 
-  <nav class="site-nav">
-    <a class="brand" href="index.html"><img src="logo.png" alt="" width="26" height="26" />Finzy</a>
-    <a href="privacy.html">Privacy</a>
-    <a href="terms.html">Terms</a>
-    <a href="support.html">Support</a>
-    <a href="get.html">Get the app</a>
-  </nav>
+  <header class="site-head">
+    <div class="shell">
+      <a class="brand" href="index.html">
+        <img src="logo.png" alt="" width="28" height="28" />Finzy
+      </a>
+      <a class="head-link" href="get.html">Get the app</a>
+    </div>
+  </header>
+
+  <main class="doc-body">
 
   <div class="masthead">
     <img src="logo.png" alt="Finzy app icon" width="64" height="64" />
@@ -189,9 +192,30 @@
     <p class="redirect-note" style="display:block">Choose your platform above to install Finzy.</p>
   </noscript>
 
-  <footer>
-    Finzy · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="support.html">Support</a>
+  </main>
+
+  <footer class="site-foot">
+    <div class="shell">
+      <div class="foot-top">
+        <a class="brand" href="index.html">
+          <img src="logo.png" alt="" width="28" height="28" />Finzy
+        </a>
+        <nav class="foot-links" aria-label="Footer">
+          <a href="get.html">Get the app</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="support.html">Support</a>
+          <a href="mailto:nsgmobileapps@gmail.com">Contact</a>
+        </nav>
+      </div>
+      <div class="foot-bottom">
+        <span>&copy; <span id="year">2026</span> Finzy</span>
+        <span><a href="mailto:nsgmobileapps@gmail.com">nsgmobileapps@gmail.com</a></span>
+      </div>
+    </div>
   </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 
 </body>
 </html>

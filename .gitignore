@@ -1,3 +1,7 @@
 .DS_Store
 .idea/
 *.log
+
+# Source screenshots. The site serves the optimised WebP copies in img/
+# instead; these full-size PNGs are ~6 MB and would be published as-is.
+Screens/

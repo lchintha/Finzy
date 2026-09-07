@@ -2,57 +2,442 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="description" content="Finzy — a private, offline-first expense tracker for iOS and Android. Privacy policy, terms and support." />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Finzy – Expense Tracker</title>
+  <title>Finzy — Expense Tracker</title>
+  <meta name="description" content="Finzy is an expense tracker for iPhone and Android. Speak it, scan the receipt, or tap it in. Everything stays on your phone." />
   <link rel="icon" type="image/png" href="favicon.png?v=2" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2" />
-  <meta name="theme-color" content="#024143" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="canonical" href="https://usefinzy.com/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Finzy" />
+  <meta property="og:title" content="Finzy — Expense Tracker" />
+  <meta property="og:description" content="Speak it, scan the receipt, or tap it in. Everything stays on your phone." />
+  <meta property="og:url" content="https://usefinzy.com/" />
+  <meta property="og:image" content="https://usefinzy.com/share-card.png" />
+  <meta property="og:image:width" content="1024" />
+  <meta property="og:image:height" content="1024" />
+  <meta property="og:image:alt" content="Finzy app icon" />
+  <meta name="twitter:card" content="summary" />
+
   <link rel="stylesheet" href="style.css" />
+  <link rel="preload" as="image" href="img/home-840.webp" />
+
+  <!-- Set before first paint so CSS can hide the hero lockup until the
+       script has positioned it. Never runs with JS off, so the lockup
+       stays visible in that case. -->
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
 
-  <nav class="site-nav">
-    <a class="brand" href="index.html"><img src="logo.png" alt="" width="26" height="26" />Finzy</a>
-    <a href="privacy.html">Privacy</a>
-    <a href="terms.html">Terms</a>
-    <a href="support.html">Support</a>
-    <a href="get.html">Get the app</a>
-  </nav>
-
-  <div class="masthead">
-    <img src="logo.png" alt="Finzy app icon" width="64" height="64" />
-    <h1>Finzy</h1>
+<!-- Starts empty over the hero and fades its contents in once the hero has
+     scrolled past; see the observer at the foot of this file. -->
+<header class="site-head site-head--float" id="head">
+  <div class="shell">
+    <a class="brand" href="index.html">
+      <img src="logo.png" alt="" width="28" height="28" />Finzy
+    </a>
+    <a class="head-link" href="get.html">Get the app</a>
   </div>
-  <p class="last-updated">A private, offline-first expense tracker for iOS and Android.</p>
+</header>
 
-  <p>Finzy helps you log what you spend in seconds — say it, scan the receipt, or tap it in — and shows you exactly where your month went. Your data is stored on your own device, and the app works with no signal at all.</p>
+<main>
 
-  <div class="cards">
-    <a class="card" href="get.html">
-      <strong>Get the app</strong>
-      <span>Install Finzy from the App Store or Google Play — the link picks the right one for your device.</span>
-    </a>
-    <a class="card" href="privacy.html">
-      <strong>Privacy Policy</strong>
-      <span>What stays on your device, what an optional backup uploads, and what AI features send.</span>
-    </a>
-    <a class="card" href="terms.html">
-      <strong>Terms &amp; Conditions</strong>
-      <span>The agreement covering your use of the app and its optional services.</span>
-    </a>
-    <a class="card" href="support.html">
-      <strong>Support</strong>
-      <span>Common questions, how to delete your data, and how to reach us.</span>
-    </a>
+  <section class="hero">
+    <div class="shell hero-grid">
+      <div class="hero-copy">
+        <div class="hero-lockup-slot">
+          <a class="hero-lockup" id="lockup" href="index.html">
+            <img src="logo.png" alt="" width="56" height="56" />
+            <span>Finzy</span>
+          </a>
+        </div>
+        <h1 class="reveal" style="--d:.05s">Know where your money goes.</h1>
+        <p class="reveal" style="--d:.11s">
+          Say it, scan the receipt, or type it in — about five seconds either
+          way. Finzy fills in the rest, and everything stays on your phone.
+        </p>
+        <div class="store-buttons reveal" style="--d:.17s">
+          <a class="store-btn" href="https://apps.apple.com/us/app/finzy-spending-tracker/id6804288916">
+            <img src="appstore-badge.png" alt="Download Finzy on the App Store" width="176" height="58" />
+          </a>
+          <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.lchintha.xpensy">
+            <img src="googleplay-badge.png" alt="Get Finzy on Google Play" width="176" height="58" />
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal" style="--d:.23s">
+        <div class="glow" aria-hidden="true"></div>
+        <div class="device">
+          <img src="img/home-420.webp" srcset="img/home-420.webp 420w, img/home-840.webp 840w"
+               sizes="(max-width: 520px) 244px, 296px" fetchpriority="high"
+               alt="Finzy showing the month's total, recurring bills and recent expenses"
+               width="420" height="869" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ways">
+    <div class="shell">
+      <h2 class="reveal">Add an expense however you like.</h2>
+      <p class="ways-lede reveal" style="--d:.05s">Say it out loud, take a photo of the receipt, or type it in yourself.</p>
+
+      <div class="ways-grid">
+        <article class="way reveal">
+          <div class="way-art">
+            <div class="mic" aria-hidden="true">
+              <i class="ring"></i><i class="ring"></i><i class="ring"></i>
+              <span class="mic-disc">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="2" width="6" height="12" rx="3" />
+                  <path d="M5 11a7 7 0 0 0 14 0" />
+                  <path d="M12 18v4" />
+                </svg>
+              </span>
+            </div>
+          </div>
+          <h3>Say it out loud</h3>
+          <p>Press the microphone and say what you spent. Finzy writes down the
+            amount, the shop and what kind of spending it was.</p>
+        </article>
+
+        <article class="way reveal" style="--d:.08s">
+          <div class="way-art">
+            <div class="scan-art">
+              <div class="receipt" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+                <div class="scan-line"></div>
+              </div>
+              <div class="brackets" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
+          <h3>Take a photo</h3>
+          <p>Point your camera at the receipt. Finzy reads the total, the shop
+            and the date off it for you.</p>
+        </article>
+
+        <article class="way reveal" style="--d:.16s">
+          <div class="way-art">
+            <div class="keypad" aria-hidden="true">
+              <i></i><i></i><i></i>
+              <i></i><i></i><i></i>
+              <i></i><i></i><i></i>
+              <i></i><i></i><i></i>
+              <span class="thumb"></span>
+            </div>
+          </div>
+          <h3>Type it in</h3>
+          <p>Big buttons, large numbers, and your usual categories right there
+            on the same screen.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="rows">
+    <div class="shell">
+
+      <div class="row flip">
+        <div>
+          <span class="tag reveal">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.6l2.05 6.32a2 2 0 0 0 1.28 1.28L21.65 12l-6.32 2.05a2 2 0 0 0-1.28 1.28L12 21.65l-2.05-6.32a2 2 0 0 0-1.28-1.28L2.35 12l6.32-2.05a2 2 0 0 0 1.28-1.28z"/><path d="M19 3.5v3"/><path d="M20.5 5h-3"/><path d="M5 17.5v2"/><path d="M6 18.5H4"/></svg>
+            Built-in AI
+          </span>
+          <h2 class="reveal" style="--d:.04s">An AI that knows what you spent.</h2>
+          <p class="reveal" style="--d:.08s">
+            The AI reads your own records and answers in plain English. Nothing is
+            sent until you approve it.
+          </p>
+          <ul class="reveal" style="--d:.12s">
+            <li>Ask “How much did I spend on food?” and get an answer</li>
+            <li>Suggestions on where you could spend less</li>
+            <li>How this month compares with the last one</li>
+            <li>What you are likely to spend by month end</li>
+          </ul>
+        </div>
+        <div class="row-art reveal" style="--d:.06s">
+          <div class="art-stack">
+            <img class="art-device" src="img/insights-420.webp"
+                 srcset="img/insights-420.webp 420w, img/insights-840.webp 840w"
+                 sizes="(max-width: 520px) 224px, 280px" loading="lazy"
+                 alt="Insights screen showing this month's pace against last month and a spending calendar"
+                 width="420" height="869" />
+            <div class="art-card" aria-hidden="true">
+              <span class="card-head">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.6l2.05 6.32a2 2 0 0 0 1.28 1.28L21.65 12l-6.32 2.05a2 2 0 0 0-1.28 1.28L12 21.65l-2.05-6.32a2 2 0 0 0-1.28-1.28L2.35 12l6.32-2.05a2 2 0 0 0 1.28-1.28z"/></svg>
+                Saving opportunities
+              </span>
+              <span class="card-item">
+                <b>Optimise food and dining</b>
+                <em>Batch-cook your lunches instead of buying takeout.</em>
+              </span>
+              <span class="card-item">
+                <b>Refine transport habits</b>
+                <em>Combine your errands into one trip a week.</em>
+              </span>
+            </div>
+            <div class="art-chat" aria-hidden="true">
+              <span class="bubble ask">Where did I spend the most?</span>
+              <span class="reply-row">
+                <span class="ai-dot"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.6l2.05 6.32a2 2 0 0 0 1.28 1.28L21.65 12l-6.32 2.05a2 2 0 0 0-1.28 1.28L12 21.65l-2.05-6.32a2 2 0 0 0-1.28-1.28L2.35 12l6.32-2.05a2 2 0 0 0 1.28-1.28z"/></svg></span>
+                <span class="bubble reply">Housing, then groceries.</span>
+              </span>
+              <span class="bubble ask">Can I cut that down?</span>
+              <span class="reply-row">
+                <span class="ai-dot"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.6l2.05 6.32a2 2 0 0 0 1.28 1.28L21.65 12l-6.32 2.05a2 2 0 0 0-1.28 1.28L12 21.65l-2.05-6.32a2 2 0 0 0-1.28-1.28L2.35 12l6.32-2.05a2 2 0 0 0 1.28-1.28z"/></svg></span>
+                <span class="bubble reply typing"><i></i><i></i><i></i></span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="rewind">
+    <div class="shell">
+      <h2 class="reveal">When the month ends, it tells you the story.</h2>
+      <p class="ways-lede reveal" style="--d:.05s">
+        Your busiest days, your quietest ones, and how it all compares with last month.
+      </p>
+
+      <div class="rewind-grid">
+        <article class="widget reveal">
+          <div class="widget-art">
+            <!-- Weekday spending. Bar heights are drawn, not data — the tallest
+                 and shortest are marked rather than labelled with amounts. -->
+            <div class="bars-chart" aria-hidden="true">
+              <i style="--h:38%"></i><i style="--h:54%"></i><i style="--h:46%"></i>
+              <i class="low" style="--h:24%"></i><i class="high" style="--h:96%"></i>
+              <i style="--h:62%"></i><i style="--h:44%"></i>
+            </div>
+          </div>
+          <h3>Peak and quiet days</h3>
+          <p>Which days of the week you spend on, and which you never do.</p>
+        </article>
+
+        <article class="widget reveal" style="--d:.08s">
+          <div class="widget-art">
+            <!-- A month of days; the filled ones are the run without spending. -->
+            <div class="streak" aria-hidden="true">
+              <i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i>
+              <i class="on"></i><i class="on"></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i>
+              <i class="on"></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i>
+              <i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i>
+            </div>
+          </div>
+          <h3>Days you spent nothing</h3>
+          <p>Your longest run without spending, and how it compares.</p>
+        </article>
+
+        <article class="widget reveal" style="--d:.16s">
+          <div class="widget-art">
+            <div class="compare" aria-hidden="true">
+              <span class="col"><i class="was" style="--h:88%"></i><b>Last</b></span>
+              <span class="col"><i class="now" style="--h:62%"></i><b>This</b></span>
+            </div>
+          </div>
+          <h3>Against last month</h3>
+          <p>What went up, what came down, and which category moved most.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="more">
+    <div class="shell">
+      <h2 class="reveal">There’s more built in.</h2>
+
+      <div class="more-grid">
+        <div class="more-item reveal">
+          <span class="more-ico">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-9 9 9 9 0 0 1-7.6-4.2"/><path d="M3 12a9 9 0 0 1 9-9 9 9 0 0 1 7.6 4.2"/><polyline points="21 3 19.6 7.2 15.4 7.2"/><polyline points="3 21 4.4 16.8 8.6 16.8"/></svg>
+          </span>
+          <h3>Recurring expenses</h3>
+          <p>Mark rent, loans and subscriptions once. Finzy reminds you the day each one is due.</p>
+        </div>
+
+        <div class="more-item reveal" style="--d:.06s">
+          <span class="more-ico">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="0.6" fill="currentColor"/></svg>
+          </span>
+          <h3>Budgets</h3>
+          <p>A monthly cap plus per-category limits, suggested from what you really spent.</p>
+        </div>
+
+        <div class="more-item reveal" style="--d:.12s">
+          <span class="more-ico">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/><polyline points="7.5 8 12 3.5 16.5 8"/><path d="M12 3.5v12"/></svg>
+          </span>
+          <h3>Export your data</h3>
+          <p>Any range to a CSV file — this month, this year, or everything you have logged.</p>
+        </div>
+
+        <div class="more-item reveal" style="--d:.18s">
+          <span class="more-ico">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+          </span>
+          <h3>Cloud backup</h3>
+          <p>Optional. Your email and a 6-digit code, and your expenses follow you to a new phone.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="close">
+    <div class="shell">
+      <h2 class="reveal">Start with your next coffee.</h2>
+      <p class="reveal" style="--d:.06s">
+        Finzy works offline, shows no ads, and never sells your data.
+      </p>
+      <div class="store-buttons center reveal" style="--d:.12s">
+        <a class="store-btn" href="https://apps.apple.com/us/app/finzy-spending-tracker/id6804288916">
+          <img src="appstore-badge.png" alt="Download Finzy on the App Store" width="176" height="58" />
+        </a>
+        <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.lchintha.xpensy">
+          <img src="googleplay-badge.png" alt="Get Finzy on Google Play" width="176" height="58" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="shell">
+    <div class="foot-top">
+      <a class="brand" href="index.html">
+        <img src="logo.png" alt="" width="28" height="28" />Finzy
+      </a>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="get.html">Get the app</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+        <a href="mailto:nsgmobileapps@gmail.com">Contact</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year">2026</span> Finzy</span>
+      <span><a href="mailto:nsgmobileapps@gmail.com">nsgmobileapps@gmail.com</a></span>
+    </div>
   </div>
+</footer>
 
-  <h2>Contact</h2>
-  <p>Questions, bugs or feature requests — email <a href="mailto:nsgmobileapps@gmail.com">nsgmobileapps@gmail.com</a> and we will get back to you.</p>
+<script>
+  /* Scroll reveal. Elements carry .reveal (hidden by CSS) and are released once
+     they cross into view. Without IntersectionObserver everything is released
+     immediately — nothing may stay invisible. */
+  (function () {
+    var items = document.querySelectorAll('.reveal');
 
-  <footer>
-    Finzy · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="support.html">Support</a>
-  </footer>
+    if (!('IntersectionObserver' in window)) {
+      for (var i = 0; i < items.length; i++) items[i].classList.add('in');
+      return;
+    }
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.1 });
+
+    items.forEach(function (el) { io.observe(el); });
+  })();
+
+  /* The wordmark starts large in the hero and travels into the toolbar as you
+     scroll, shrinking on the way. It is one element throughout — the header's
+     own .brand stays in the layout purely as the target to land on, and is
+     never painted while this is running.
+
+     Falls back to a plain hero lockup plus a toolbar that fades in on scroll
+     when the APIs are missing or the reader has asked for less motion. */
+  (function () {
+    var head   = document.getElementById('head');
+    var lockup = document.getElementById('lockup');
+    var slot   = document.querySelector('.hero-lockup-slot');
+    var target = document.querySelector('.site-head .brand');
+    var hero   = document.querySelector('.hero');
+    if (!head || !hero) return;
+
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+    var canMorph = lockup && slot && target && !(reduce && reduce.matches);
+
+    if (!canMorph) {
+      /* No morph: show the lockup where it sits and reveal the toolbar once the
+         hero has cleared it. */
+      if (lockup) lockup.style.visibility = 'visible';
+      if (!('IntersectionObserver' in window)) { head.classList.add('shown'); return; }
+      new IntersectionObserver(function (e) {
+        head.classList.toggle('shown', !e[0].isIntersecting);
+      }, { rootMargin: '-72px 0px 0px 0px', threshold: 0 }).observe(hero);
+      return;
+    }
+
+    var m = null, queued = false;
+
+    function measure() {
+      /* Measure with the morph off, so the slot reports its natural box. */
+      document.body.classList.remove('js-morph');
+      lockup.style.transform = '';
+      slot.style.height = '';
+
+      var slotBox = slot.getBoundingClientRect();
+      var from    = lockup.getBoundingClientRect();
+
+      document.body.classList.add('js-morph');
+      slot.style.height = slotBox.height + 'px';   /* hold the space open */
+
+      /* Offsets, not a bounding rect: while the toolbar is still hidden its
+         contents carry a translateY, and a rect would hand back the displaced
+         position. offsetTop/offsetLeft ignore transforms, and the header is
+         the offset parent because sticky counts as positioned. */
+      m = {
+        left:  from.left,
+        docTop: from.top + window.pageYOffset,
+        endLeft: target.offsetLeft,
+        /* The header is stuck at 0 by the time the travel ends. */
+        endTop: target.offsetTop,
+        scale: target.querySelector('img').offsetWidth / lockup.querySelector('img').offsetWidth
+      };
+      /* Scroll needed for the hero slot to reach the toolbar. */
+      m.travel = Math.max(1, m.docTop - m.endTop);
+      draw();
+    }
+
+    function draw() {
+      var p = Math.min(1, Math.max(0, window.pageYOffset / m.travel));
+      var top = m.docTop - window.pageYOffset;          /* slot, right now */
+      var x = m.left + (m.endLeft - m.left) * p;
+      var y = top + (m.endTop - top) * p;
+      var s = 1 + (m.scale - 1) * p;
+      lockup.style.transform =
+        'translate(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px) scale(' + s.toFixed(4) + ')';
+      /* Only now is it in the right place — safe to paint. */
+      lockup.style.visibility = 'visible';
+      head.classList.toggle('shown', p > 0.6);
+    }
+
+    function onScroll() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () { queued = false; draw(); });
+    }
+
+    measure();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', measure);
+    window.addEventListener('load', measure);
+  })();
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
 
 </body>
 </html>

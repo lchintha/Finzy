@@ -1,156 +1,1158 @@
-/* Finzy legal & support pages — shared stylesheet */
+/* ==========================================================================
+   Finzy — site stylesheet
+   Shared by the landing page and the document pages (privacy / terms /
+   support / get). Document pages opt into the reading column with
+   <body class="doc">.
+   ========================================================================== */
 
 :root {
+  color-scheme: light;
+
   --bg: #ffffff;
-  --text: #1a1a1a;
-  --muted: #666666;
-  --rule: #e5e5e5;
-  --accent: #0A7075;
-  --brand: #024143;
-  --brand-mint: #7EDDB4;
-  --surface: #fafafa;
+  --bg-soft: #f5f8f7;
+
+  --ink: #0e1614;
+  --muted: #5f6e6c;
+  --line: #e3e9e8;
+
+  --brand: #024143;   /* headings */
+  --accent: #0a7075;  /* links, marks */
+
   --warn-bg: #fff8e7;
   --warn-line: #f59e0b;
   --good-bg: #f0fdf4;
-  --good-line: #16a34a;
-}
+  --good-line: #0a7075;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0e0f13;
-    --text: #ececf0;
-    --muted: #9a9aa5;
-    --rule: #26272e;
-    --accent: #2E9A9E;
-    --brand: #2E9A9E;
-    --brand-mint: #7EDDB4;
-    --surface: #16171d;
-    --warn-bg: #2a2113;
-    --warn-line: #f59e0b;
-    --good-bg: #0f2a24;
-    --good-line: #7EDDB4;
-  }
+  --shell: 1080px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 * { box-sizing: border-box; }
 
+html { scroll-behavior: smooth; }
+
 body {
+  margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  max-width: 760px;
-  margin: 48px auto;
-  padding: 0 24px 64px;
   background: var(--bg);
-  color: var(--text);
-  line-height: 1.7;
+  color: var(--ink);
   font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
   -webkit-text-size-adjust: 100%;
 }
 
-.site-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 18px;
-  align-items: center;
-  padding-bottom: 18px;
-  margin-bottom: 32px;
-  border-bottom: 1px solid var(--rule);
-  font-size: 15px;
-}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
 
-.site-nav .brand {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  font-weight: 700;
-  font-size: 17px;
-  letter-spacing: -0.01em;
+img { max-width: 100%; }
+
+h1, h2, h3 {
   color: var(--brand);
-  margin-right: auto;
-}
-
-.site-nav .brand:hover { text-decoration: none; }
-
-.site-nav .brand img {
-  width: 26px;
-  height: 26px;
-  border-radius: 7px;
-  display: block;
-}
-
-/* Four links plus the wordmark cannot share one row on a phone. Rather than
-   letting the last link strand itself under the brand, give the brand its own
-   row so the links stay together as one group. */
-@media (max-width: 460px) {
-  .site-nav {
-    gap: 14px;
-    font-size: 14px;
-  }
-
-  .site-nav .brand {
-    flex: 1 0 100%;
-    margin-right: 0;
-    margin-bottom: 2px;
-  }
-}
-
-.masthead {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 8px;
-}
-
-.masthead img {
-  width: 64px;
-  height: 64px;
-  border-radius: 16px;
-  display: block;
-}
-
-.masthead h1 {
-  color: var(--brand);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
   margin: 0;
+  font-weight: 700;
 }
 
-h1 {
-  font-size: 32px;
+.shell {
+  width: 100%;
+  max-width: var(--shell);
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* --------------------------------------------------------------------------
+   Header
+   -------------------------------------------------------------------------- */
+
+.site-head {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+
+/* Landing page only. The bar is sticky and empty over the hero, then takes on
+   its background and fades its contents in once the hero is behind it. The
+   document pages use the plain .site-head above and are always visible. */
+.site-head--float {
+  background: transparent;
+  border-bottom-color: transparent;
+  transition: background 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+
+.site-head--float .shell > * {
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
+}
+
+.site-head--float.shown {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: saturate(160%) blur(12px);
+  -webkit-backdrop-filter: saturate(160%) blur(12px);
+  border-bottom-color: var(--line);
+}
+
+.site-head--float.shown .shell > * {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.site-head .shell {
+  display: flex;
+  align-items: center;
+  height: 72px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: auto;
+  color: var(--brand);
   font-weight: 700;
-  margin: 0 0 4px;
+  font-size: 18px;
   letter-spacing: -0.02em;
 }
 
-.last-updated {
+.brand:hover { text-decoration: none; }
+
+.brand img { width: 28px; height: 28px; border-radius: 8px; display: block; }
+
+.head-link { color: var(--brand); font-weight: 600; font-size: 15px; }
+
+/* --------------------------------------------------------------------------
+   Hero — copy left, device right
+   -------------------------------------------------------------------------- */
+
+.hero { padding: 96px 0 104px; }
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(40px, 6vw, 88px);
+}
+
+/* The wordmark the header gives up while you are on the hero. It is sized at
+   exactly twice the header's brand (56px icon / 36px text against 28 / 18), so
+   the morph lands on a clean 0.5 scale. The slot carries the margin, because
+   the lockup itself is taken out of flow once the morph is running. */
+.hero-lockup-slot { margin-bottom: 30px; }
+
+.hero-lockup {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: max-content;
+}
+
+.hero-lockup:hover { text-decoration: none; }
+
+.hero-lockup img { width: 56px; height: 56px; border-radius: 16px; display: block; }
+
+.hero-lockup span {
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--brand);
+}
+
+/* Morph mode, switched on by the script once it has measured both positions.
+   The lockup is driven entirely by a transform set per frame; the header's own
+   brand stays in the layout as the target but is never painted. */
+.js-morph .hero-lockup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.js-morph .site-head .brand { visibility: hidden; }
+
+/* The lockup is placed by a transform the script computes. Until that runs it
+   would paint at its static position and then jump, so with JS present it
+   starts hidden and the script reveals it once positioned. The class is set by
+   an inline script in <head>, so this never applies when JS is off. */
+.js .hero-lockup { visibility: hidden; }
+
+.hero h1 { font-size: clamp(36px, 4.4vw, 56px); max-width: 15ch; }
+
+.hero-copy > p {
   color: var(--muted);
-  font-size: 14px;
-  margin-bottom: 40px;
+  font-size: 19px;
+  max-width: 40ch;
+  margin: 22px 0 0;
 }
 
-h2 {
+/* The visual half. Everything inside is positioned against this box, so the
+   glow travels with the device at any width. */
+.hero-visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 620px;
+}
+
+/* Two tinted lights behind the phone, drifting on different periods so the
+   backdrop never sits still. Blurred well past their own edges, so there is no
+   hard boundary to give the rectangle away. */
+.glow, .glow::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.glow {
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, rgba(10, 112, 117, 0.20) 0%, rgba(10, 112, 117, 0) 70%);
+  filter: blur(26px);
+  top: 8%;
+  left: 6%;
+}
+
+/* Kept inside the hero column: at right:-34% this pushed ~90px past the
+   viewport and gave the whole page a horizontal scrollbar. The gradient fades
+   to nothing well before its own edge, so pulling it in costs nothing. */
+.glow::after {
+  width: 340px;
+  height: 340px;
+  background: radial-gradient(circle, rgba(126, 221, 180, 0.34) 0%, rgba(126, 221, 180, 0) 70%);
+  bottom: -14%;
+  right: -4%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .glow { animation: drift 13s ease-in-out infinite; }
+  .glow::after { animation: drift 17s ease-in-out -6s infinite reverse; }
+}
+
+@keyframes drift {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 22px -18px; }
+}
+
+.device { position: relative; }
+
+.device > img {
+  display: block;
+  width: 296px;
+  height: auto;
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 30px 50px rgba(2, 65, 67, 0.26));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .device > img { animation: float 6.5s ease-in-out infinite; }
+}
+
+@keyframes float {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -12px; }
+}
+
+/* A soft contact shadow on the white, so the phone is lit rather than pasted. */
+.device::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -34px;
+  width: 220px;
+  height: 26px;
+  translate: -50% 0;
+  background: radial-gradient(ellipse, rgba(2, 65, 67, 0.16) 0%, rgba(2, 65, 67, 0) 72%);
+  filter: blur(4px);
+}
+
+/* --------------------------------------------------------------------------
+   Store badges
+   -------------------------------------------------------------------------- */
+
+.store-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 34px 0 0;
+}
+
+.store-buttons.center { justify-content: center; }
+
+/* The official badges carry their own artwork and outline, so the link is just
+   the image. Both render at the same size, which Apple's guidelines require
+   when they appear together. */
+.store-btn { display: block; line-height: 0; transition: opacity 0.2s var(--ease); }
+.store-btn:hover { opacity: 0.82; text-decoration: none; }
+.store-btn img { display: block; width: 176px; max-width: 100%; height: auto; }
+
+/* Only shown once the redirect is actually under way — get.html. */
+.redirect-note { display: none; color: var(--muted); font-size: 14px; margin-top: 18px; }
+.redirecting .redirect-note { display: block; }
+
+/* --------------------------------------------------------------------------
+   Ways in — drawn, not screenshotted. Two capture methods illustrated with
+   inline SVG so the section can animate and stay legible at any size.
+   -------------------------------------------------------------------------- */
+
+.ways {
+  background: var(--bg-soft);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 84px 0;
+}
+
+.ways > .shell > h2 {
+  font-size: clamp(28px, 3.4vw, 38px);
+  text-align: center;
+}
+
+.ways-lede {
+  color: var(--muted);
   font-size: 18px;
-  font-weight: 700;
-  margin-top: 40px;
-  margin-bottom: 12px;
-  border-bottom: 1px solid var(--rule);
-  padding-bottom: 8px;
+  text-align: center;
+  margin: 16px auto 48px;
 }
 
-h3 {
-  font-size: 16px;
-  font-weight: 700;
-  margin-top: 24px;
+.ways-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.way {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 40px 36px 34px;
+  text-align: center;
+}
+
+.way h3 { font-size: 22px; margin-bottom: 10px; }
+.way p { color: var(--muted); font-size: 16.5px; margin: 0; max-width: 34ch; margin-inline: auto; }
+
+/* Fixed height so both cards line up whatever their artwork does. */
+.way-art {
+  height: 132px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 26px;
+}
+
+/* -- Mic ------------------------------------------------------------------ */
+
+/* Three rings leaving the disc on a stagger, so one is always mid-flight —
+   a listening pulse rather than a single blink. */
+.mic {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+}
+
+.mic .ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  opacity: 0;
+}
+
+.mic-disc {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: var(--brand);
+  color: #fff;
+  box-shadow: 0 10px 22px -8px rgba(2, 65, 67, 0.55);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mic .ring { animation: ripple 4.5s cubic-bezier(0.2, 0.6, 0.3, 1) infinite; }
+  .mic .ring:nth-child(2) { animation-delay: 1.5s; }
+  .mic .ring:nth-child(3) { animation-delay: 3s; }
+
+  /* The disc breathes very slightly against the rings. */
+  .mic-disc { animation: breathe 4.5s ease-in-out infinite; }
+}
+
+/* Peaks at 1.8x — 68px disc to 122px, inside the 132px art box. Any wider and
+   the rings spill out over the card's padding. */
+@keyframes ripple {
+  0%   { transform: scale(1);   opacity: 0.5; }
+  60%  { opacity: 0.16; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.05); }
+}
+
+/* -- Receipt scan --------------------------------------------------------- */
+
+.scan-art { position: relative; }
+
+.receipt {
+  width: 84px;
+  height: 108px;
+  border-radius: 10px;
+  border: 2px solid var(--brand);
+  background: var(--bg);
+  padding: 16px 13px 0;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Stand-in lines for the receipt's text — no invented amounts. */
+.receipt span {
+  display: block;
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(2, 65, 67, 0.16);
   margin-bottom: 8px;
 }
 
-p { margin: 0 0 14px; }
+.receipt span:nth-child(1) { width: 100%; }
+.receipt span:nth-child(2) { width: 72%; }
+.receipt span:nth-child(3) { width: 86%; }
+.receipt span:nth-child(4) { width: 54%; }
 
-ul {
-  margin: 0 0 14px;
-  padding-left: 24px;
+/* The scanning line sweeping down the receipt. */
+.scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 20px;
+  background: linear-gradient(180deg, rgba(126, 221, 180, 0) 0%, rgba(10, 112, 117, 0.30) 100%);
+  border-bottom: 2px solid var(--accent);
 }
 
-li { margin-bottom: 6px; }
+@media (prefers-reduced-motion: no-preference) {
+  .scan-line { animation: scan 5.2s ease-in-out infinite; }
+}
 
-.callout {
+/* The holds at each end keep the sweep from feeling like a metronome. */
+@keyframes scan {
+  0%, 8%     { transform: translateY(-20px); }
+  50%, 58%   { transform: translateY(108px); }
+  100%       { transform: translateY(-20px); }
+}
+
+/* Corner brackets — the camera framing the receipt. */
+.brackets {
+  position: absolute;
+  inset: -18px;
+  pointer-events: none;
+}
+
+.brackets i {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--accent);
+}
+
+.brackets i:nth-child(1) { top: 0; left: 0; border-right: 0; border-bottom: 0; border-radius: 5px 0 0 0; }
+.brackets i:nth-child(2) { top: 0; right: 0; border-left: 0; border-bottom: 0; border-radius: 0 5px 0 0; }
+.brackets i:nth-child(3) { bottom: 0; left: 0; border-right: 0; border-top: 0; border-radius: 0 0 0 5px; }
+.brackets i:nth-child(4) { bottom: 0; right: 0; border-left: 0; border-top: 0; border-radius: 0 0 5px 0; }
+
+/* -- Keypad --------------------------------------------------------------- */
+
+/* 3 x 4 grid of 24px keys on an 8px gap, so column centres land on x = 12/44/76
+   and row centres on y = 12/44/76/108. The thumb's stops below are those
+   centres less half its own width — keep the two in step if either changes. */
+.keypad {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 24px);
+  gap: 8px;
+}
+
+.keypad i {
+  display: block;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: rgba(2, 65, 67, 0.10);
+}
+
+/* The thumb: one disc travelling between three keys. */
+.thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 4px 10px -2px rgba(2, 65, 67, 0.5);
+  opacity: 0.9;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .thumb { animation: thumb 4.8s cubic-bezier(0.5, 0, 0.2, 1) infinite; }
+
+  /* Each key flashes as the thumb lands on it: keys 4, 3 and 11 at the moments
+     the travel above pauses. */
+  .keypad i:nth-child(4),
+  .keypad i:nth-child(3),
+  .keypad i:nth-child(11) { animation: press 4.8s ease-out infinite; }
+
+  .keypad i:nth-child(3)  { animation-delay: 1.2s; }
+  .keypad i:nth-child(11) { animation-delay: 2.8s; }
+}
+
+@keyframes thumb {
+  0%,  8%   { transform: translate(1px, 33px)  scale(0.86); }   /* key 4  */
+  18%       { transform: translate(65px, 1px)  scale(1); }
+  25%, 33%  { transform: translate(65px, 1px)  scale(0.86); }   /* key 3  */
+  48%       { transform: translate(33px, 97px) scale(1); }
+  58%, 66%  { transform: translate(33px, 97px) scale(0.86); }   /* key 11 */
+  84%       { transform: translate(1px, 33px)  scale(1); }
+  100%      { transform: translate(1px, 33px)  scale(0.86); }
+}
+
+@keyframes press {
+  0%,  8%   { background: var(--brand); }
+  18%, 100% { background: rgba(2, 65, 67, 0.10); }
+}
+
+/* --------------------------------------------------------------------------
+   Feature rows
+   -------------------------------------------------------------------------- */
+
+.rows { padding: 40px 0 24px; }
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(32px, 5vw, 76px);
+  padding: 76px 0;
+}
+
+.row + .row { border-top: 1px solid var(--line); }
+
+/* Swap the visual to the left on alternate rows. Source order keeps the copy
+   first so the single-column layout reads heading → screenshot. */
+.row.flip .row-art { order: -1; }
+
+.row h2 { font-size: clamp(28px, 3.6vw, 40px); }
+
+/* Section label. Small, but it is the first thing that says "AI" — without it
+   the section reads as plain charts. */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px 6px 11px;
+  margin-bottom: 18px;
+  border-radius: 999px;
+  background: rgba(10, 112, 117, 0.10);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.row p {
+  color: var(--muted);
+  font-size: 17.5px;
+  margin: 16px 0 0;
+  max-width: 46ch;
+}
+
+/* Feature list. The tick is a background image on the marker, so each item
+   needs no extra markup. */
+.row ul {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  max-width: 46ch;
+}
+
+.row li {
+  position: relative;
+  padding-left: 30px;
+  margin-bottom: 11px;
+  font-size: 16.5px;
+  line-height: 1.55;
+}
+
+.row li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: rgba(10, 112, 117, 0.12);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a7075' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 11px;
+}
+
+.row-art { display: flex; justify-content: center; }
+
+.row-art img {
+  display: block;
+  width: 292px;
+  height: auto;
+  filter: drop-shadow(0 22px 40px rgba(2, 65, 67, 0.18));
+}
+
+/* A device with a card lifted out of another screen floating over it. The
+   stack is sized by the device; the card is positioned against it. */
+.art-stack { position: relative; }
+
+.art-stack .art-device { width: 280px; }
+
+/* Two pieces lifted out of other screens, floating clear of the device on its
+   left so the calendar behind them stays readable. They sit at different
+   heights and drift on different periods, so the group never moves as a block. */
+.art-stack .art-card,
+.art-stack .art-chat {
+  position: absolute;
+  filter: drop-shadow(0 18px 30px rgba(2, 65, 67, 0.30));
+}
+
+/* The chat is drawn rather than cropped out of the app: a question, and a reply
+   still being typed. Nothing is put in the assistant's mouth, and it moves. */
+.art-chat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+
+.art-chat .bubble {
+  display: block;
+  padding: 9px 14px;
+  border-radius: 14px;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.art-chat .ask {
+  background: var(--brand);
+  color: #fff;
+  border-bottom-right-radius: 5px;
+}
+
+/* The reply is prefixed with an AI mark so the bubble is plainly the app
+   answering, not a second person. */
+.reply-row {
+  align-self: flex-start;
+  display: flex;
+  align-items: flex-end;
+  gap: 7px;
+}
+
+.ai-dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(10, 112, 117, 0.12);
+  color: var(--accent);
+  flex: 0 0 auto;
+}
+
+.art-chat .reply {
+  background: rgba(2, 65, 67, 0.07);
+  color: var(--ink);
+  border-bottom-left-radius: 5px;
+}
+
+/* The last reply is still arriving — dots rather than a made-up answer. */
+.art-chat .typing {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 13px 14px;
+}
+
+.art-chat .typing i {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .art-chat .typing i { animation: typing 1.5s ease-in-out infinite; }
+  .art-chat .typing i:nth-child(2) { animation-delay: 0.2s; }
+  .art-chat .typing i:nth-child(3) { animation-delay: 0.4s; }
+}
+
+@keyframes typing {
+  0%, 60%, 100% { opacity: 0.35; transform: translateY(0); }
+  30%           { opacity: 1;    transform: translateY(-3px); }
+}
+
+.art-stack .art-card {
+  /* Sits over the calendar, not the monthly-pace figures at the top of the
+     screen — those are what the screenshot is there to show. */
+  /* -100 keeps it inside the art column; at -140 it sat 18px off the copy. */
+  right: -100px;
+  top: 150px;
+  width: 238px;
+  padding: 14px 16px 16px;
+  border-radius: 16px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+
+/* Drawn, like the chat below it. The body of each suggestion is bars rather
+   than sentences: the shape of the card is the point, and writing figures in
+   here would be inventing them. */
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Matches the tempo of the chat's typing dots, so the two read as one idea. */
+  .card-head svg { animation: twinkle 3s ease-in-out infinite; }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.55; transform: scale(0.9); }
+  50%      { opacity: 1;    transform: scale(1.12); }
+}
+
+.card-item {
+  display: block;
+  border-left: 2px solid var(--accent);
+  padding-left: 11px;
+  margin-bottom: 13px;
+}
+
+.card-item:last-child { margin-bottom: 0; }
+
+.card-item b {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--brand);
+  margin-bottom: 7px;
+}
+
+.card-item em {
+  display: block;
+  font-style: normal;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.art-stack .art-chat {
+  right: -66px;
+  bottom: 12px;
+  width: 236px;
+}
+
+/* A gentler drift than the hero's: these two sit close together, and at the
+   shared -12px amplitude they could travel 24px towards each other and touch. */
+@media (prefers-reduced-motion: no-preference) {
+  .art-stack .art-card { animation: drift-y 7.5s ease-in-out -2s infinite; }
+  .art-stack .art-chat { animation: drift-y 9s ease-in-out -5s infinite; }
+}
+
+@keyframes drift-y {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -6px; }
+}
+
+/* --------------------------------------------------------------------------
+   Monthly rewind — drawn widgets, no screenshots. Nothing here carries a
+   figure: the shapes show the pattern, the app shows the numbers.
+   -------------------------------------------------------------------------- */
+
+.rewind {
+  background: var(--bg-soft);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 84px 0;
+}
+
+.rewind > .shell > h2 {
+  font-size: clamp(28px, 3.4vw, 38px);
+  text-align: center;
+  max-width: 18ch;
+  margin-inline: auto;
+}
+
+.rewind-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 48px;
+}
+
+.widget {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 32px 30px 30px;
+}
+
+.widget h3 { font-size: 20px; margin-bottom: 8px; }
+.widget p { color: var(--muted); font-size: 16px; margin: 0; }
+
+.widget-art {
+  height: 132px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+/* -- Weekday bars --------------------------------------------------------- */
+
+.bars-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 9px;
+  height: 108px;
+}
+
+.bars-chart i {
+  display: block;
+  width: 15px;
+  height: var(--h);
+  border-radius: 5px;
+  background: rgba(2, 65, 67, 0.13);
+  transform-origin: bottom;
+}
+
+.bars-chart .high { background: var(--brand); }
+.bars-chart .low { background: var(--accent); }
+
+/* Grow from the baseline once, when the card is revealed. */
+@media (prefers-reduced-motion: no-preference) {
+  .widget.in .bars-chart i {
+    animation: grow 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .bars-chart i:nth-child(2) { animation-delay: 0.06s; }
+  .bars-chart i:nth-child(3) { animation-delay: 0.12s; }
+  .bars-chart i:nth-child(4) { animation-delay: 0.18s; }
+  .bars-chart i:nth-child(5) { animation-delay: 0.24s; }
+  .bars-chart i:nth-child(6) { animation-delay: 0.30s; }
+  .bars-chart i:nth-child(7) { animation-delay: 0.36s; }
+}
+
+@keyframes grow {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+
+/* -- No-spend streak ------------------------------------------------------ */
+
+.streak {
+  display: grid;
+  grid-template-columns: repeat(7, 13px);
+  gap: 7px;
+}
+
+.streak i {
+  display: block;
+  width: 13px;
+  height: 13px;
+  border-radius: 4px;
+  background: rgba(2, 65, 67, 0.11);
+}
+
+.streak .on { background: var(--accent); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .widget.in .streak .on { animation: fill 0.5s ease-out backwards; }
+  .streak .on:nth-child(4n)   { animation-delay: 0.1s; }
+  .streak .on:nth-child(4n+1) { animation-delay: 0.22s; }
+  .streak .on:nth-child(4n+2) { animation-delay: 0.34s; }
+}
+
+@keyframes fill {
+  from { background: rgba(2, 65, 67, 0.11); transform: scale(0.7); }
+  to   { background: var(--accent); transform: scale(1); }
+}
+
+/* -- Month against month -------------------------------------------------- */
+
+.compare {
+  display: flex;
+  align-items: flex-end;
+  gap: 26px;
+  height: 116px;
+}
+
+/* Fixed-height columns, or the shorter bar would carry its label higher than
+   the taller one. */
+.compare .col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  height: 116px;
+}
+
+.compare i {
+  display: block;
+  width: 40px;
+  height: var(--h);
+  border-radius: 7px 7px 3px 3px;
+  transform-origin: bottom;
+}
+
+.compare .was { background: rgba(2, 65, 67, 0.14); }
+.compare .now { background: var(--brand); }
+
+.compare b {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .widget.in .compare i { animation: grow 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+  .widget.in .compare .now { animation-delay: 0.18s; }
+}
+
+/* --------------------------------------------------------------------------
+   Everything else — a plain four-up, no cards and no artwork beyond the icon.
+   -------------------------------------------------------------------------- */
+
+.more { padding: 92px 0; }
+
+.more > .shell > h2 {
+  font-size: clamp(28px, 3.4vw, 38px);
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+/* 200px so all four clear one row inside the 1080 shell (4x200 + 3x32 = 928);
+   at 230px the fourth wrapped onto a row by itself. */
+.more-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 44px 32px;
+}
+
+.more-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: rgba(10, 112, 117, 0.09);
+  color: var(--accent);
+  margin-bottom: 18px;
+}
+
+.more-item h3 { font-size: 18px; margin-bottom: 7px; }
+.more-item p { color: var(--muted); font-size: 15.5px; margin: 0; }
+
+/* --------------------------------------------------------------------------
+   Closing
+   -------------------------------------------------------------------------- */
+
+.close {
+  background: var(--bg-soft);
+  border-top: 1px solid var(--line);
+  text-align: center;
+  padding: 96px 0;
+}
+
+.close h2 { font-size: clamp(28px, 3.6vw, 38px); }
+
+.close p {
+  color: var(--muted);
+  font-size: 18px;
+  max-width: 40ch;
+  margin: 18px auto 0;
+}
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+
+.site-foot {
+  border-top: 1px solid var(--line);
+  padding: 56px 0 44px;
+}
+
+.foot-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 36px 64px;
+  justify-content: space-between;
+}
+
+.foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  align-items: center;
+}
+
+.foot-links a { color: var(--ink); font-size: 15px; }
+.foot-links a:hover { color: var(--accent); text-decoration: none; }
+
+.foot-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  justify-content: space-between;
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.foot-bottom a { color: var(--muted); }
+
+/* --------------------------------------------------------------------------
+   Scroll reveal. Elements start displaced and are released by the observer in
+   index.html adding `.in`. The fallbacks below make sure nothing can stay
+   invisible if the observer never runs.
+   -------------------------------------------------------------------------- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+  transition-delay: var(--d, 0s);
+}
+
+.reveal.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  /* The header still appears on scroll, it just does not slide in. */
+  .site-head--float .shell > * { transform: none; transition: opacity 0.2s linear; }
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 860px) {
+  .hero { padding: 64px 0 80px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 56px; text-align: center; }
+  .hero h1 { max-width: none; margin: 0 auto; }
+  .hero-copy > p { margin-left: auto; margin-right: auto; }
+  .hero .store-buttons { justify-content: center; }
+  .hero-lockup-slot { display: flex; justify-content: center; }
+  /* The visual moves below the copy, so it no longer needs to fill a column. */
+  .hero-visual { min-height: 0; }
+  .ways, .rewind { padding: 68px 0; }
+  .more { padding: 68px 0; }
+  .more-grid { gap: 34px 28px; }
+  .row { grid-template-columns: 1fr; gap: 36px; padding: 64px 0; text-align: center; }
+  /* A ticked list cannot centre — the markers would float away from the text. */
+  .row ul { text-align: left; margin-left: auto; margin-right: auto; }
+  .tag { margin-inline: auto; }
+  /* Undo the desktop swap — one column must read heading → screenshot. */
+  .row.flip .row-art { order: 0; }
+  .row p { margin-left: auto; margin-right: auto; }
+  .close { padding: 72px 0; }
+}
+
+@media (max-width: 520px) {
+  .shell { padding: 0 20px; }
+  .hero { padding-top: 48px; }
+  .hero-copy > p { font-size: 17px; }
+  .hero-lockup img { width: 46px; height: 46px; border-radius: 13px; }
+  .hero-lockup span { font-size: 29px; }
+  .device > img { width: 244px; }
+  .glow { width: 300px; height: 300px; }
+  .way, .widget { padding: 30px 24px 28px; }
+  .row-art img { width: 232px; }
+  .art-stack .art-device { width: 232px; }
+  .art-stack .art-card { width: 186px; right: -26px; top: 140px; padding: 12px 13px 13px; }
+  .art-stack .art-chat { width: 196px; right: -14px; bottom: 30px; }
+  .row p { font-size: 16.5px; }
+  .store-btn img { width: 158px; }
+}
+
+/* ==========================================================================
+   Document pages — privacy, terms, support, get
+   Opted into with <body class="doc">. The narrow reading column, kept as it
+   was so the legal copy renders unchanged.
+   ========================================================================== */
+
+body.doc .doc-body {
+  max-width: 720px;
+  margin: 48px auto;
+  padding: 0 28px 72px;
+}
+
+body.doc .masthead { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; }
+body.doc .masthead img { width: 60px; height: 60px; border-radius: 15px; display: block; }
+body.doc .masthead h1 { margin: 0; }
+
+body.doc h1 { font-size: 32px; margin: 0 0 4px; letter-spacing: -0.02em; }
+
+body.doc .last-updated { color: var(--muted); font-size: 14px; margin-bottom: 40px; }
+
+body.doc h2 {
+  font-size: 18px;
+  margin: 40px 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  letter-spacing: -0.01em;
+}
+
+body.doc h3 { font-size: 16px; margin: 24px 0 8px; }
+
+body.doc p { margin: 0 0 14px; }
+body.doc ul { margin: 0 0 14px; padding-left: 24px; }
+body.doc li { margin-bottom: 6px; }
+
+body.doc .callout {
   background: var(--warn-bg);
   border-left: 4px solid var(--warn-line);
   border-radius: 6px;
@@ -159,116 +1161,38 @@ li { margin-bottom: 6px; }
   font-size: 15px;
 }
 
-.callout.good {
-  background: var(--good-bg);
-  border-left-color: var(--good-line);
-}
+body.doc .callout.good { background: var(--good-bg); border-left-color: var(--good-line); }
 
-.table-wrap {
-  overflow-x: auto;
-  margin: 16px 0 20px;
-}
+body.doc .table-wrap { overflow-x: auto; margin: 16px 0 20px; }
 
-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 15px;
-}
+body.doc table { width: 100%; border-collapse: collapse; font-size: 15px; }
 
-th, td {
+body.doc th, body.doc td {
   text-align: left;
   padding: 10px 12px;
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 1px solid var(--line);
   vertical-align: top;
 }
 
-th {
-  font-weight: 700;
-  background: var(--surface);
-}
+body.doc th { font-weight: 700; background: var(--bg-soft); }
 
-a {
-  color: var(--accent);
-  text-decoration: none;
-}
-
-a:hover { text-decoration: underline; }
-
-.cards {
+body.doc .cards {
   display: grid;
-  /* 260px so the four cards settle into 2x2 inside the 760px body rather than
-     leaving one stranded on a row of its own. */
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 16px;
   margin: 28px 0 8px;
 }
 
-.card {
+body.doc .card {
   display: block;
-  border: 1px solid var(--rule);
+  border: 1px solid var(--line);
   border-radius: 12px;
   padding: 18px 20px;
-  color: var(--text);
-  background: var(--surface);
+  color: var(--ink);
+  background: var(--bg);
+  transition: border-color 0.2s var(--ease);
 }
 
-.card:hover {
-  border-color: var(--accent);
-  text-decoration: none;
-}
-
-.card strong {
-  display: block;
-  color: var(--brand);
-  font-size: 17px;
-  margin-bottom: 4px;
-}
-
-.card span {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-footer {
-  margin-top: 48px;
-  padding-top: 20px;
-  border-top: 1px solid var(--rule);
-  color: var(--muted);
-  font-size: 14px;
-}
-
-footer a { color: var(--muted); }
-
-/* Store buttons — get.html */
-
-.store-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin: 32px 0 8px;
-}
-
-/* The official store badges carry their own artwork and outline, so the link
-   is just the image — no card around it. Both badges render at the same size,
-   which Apple's guidelines require when they appear together. */
-.store-btn {
-  display: block;
-  line-height: 0;
-}
-
-.store-btn:hover {
-  opacity: 0.85;
-  text-decoration: none;
-}
-
-.store-btn img {
-  display: block;
-  width: 220px;
-  max-width: 100%;
-  height: auto;
-}
-
-/* Only shown once the redirect is actually under way. */
-.redirect-note { display: none; color: var(--muted); font-size: 14px; margin-top: 18px; }
-.redirecting .redirect-note { display: block; }
+body.doc .card:hover { border-color: var(--accent); text-decoration: none; }
+body.doc .card strong { display: block; color: var(--brand); font-size: 17px; margin-bottom: 4px; }
+body.doc .card span { color: var(--muted); font-size: 14px; line-height: 1.5; }
