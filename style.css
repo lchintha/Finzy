@@ -23,6 +23,13 @@
   --good-bg: #f0fdf4;
   --good-line: #0a7075;
 
+  /* Headings. "Arial Rounded MT Bold" ships with macOS and with Microsoft
+     Office on Windows; ui-rounded picks up SF Pro Rounded on Apple devices that
+     lack it. Anywhere else this falls through to the system sans — see the note
+     in the repo if you want the rounded look guaranteed everywhere. */
+  --font-display: "Arial Rounded MT Bold", "Arial Rounded MT", ui-rounded,
+    "SF Pro Rounded", "Helvetica Rounded", system-ui, -apple-system, sans-serif;
+
   --shell: 1080px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -48,10 +55,14 @@ a:hover { text-decoration: underline; }
 img { max-width: 100%; }
 
 h1, h2, h3 {
+  font-family: var(--font-display);
   color: var(--brand);
-  letter-spacing: -0.03em;
-  line-height: 1.1;
+  /* The rounded face is wider than the system sans, so it needs the tracking
+     pulled in further than -0.03em did for the previous face. */
+  letter-spacing: -0.02em;
+  line-height: 1.12;
   margin: 0;
+  /* Arial Rounded MT ships in Bold only — asking for more would synthesise. */
   font-weight: 700;
 }
 
@@ -114,10 +125,11 @@ h1, h2, h3 {
   align-items: center;
   gap: 10px;
   margin-right: auto;
+  font-family: var(--font-display);
   color: var(--brand);
   font-weight: 700;
   font-size: 18px;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
 }
 
 .brand:hover { text-decoration: none; }
@@ -157,9 +169,10 @@ h1, h2, h3 {
 .hero-lockup img { width: 56px; height: 56px; border-radius: 16px; display: block; }
 
 .hero-lockup span {
+  font-family: var(--font-display);
   font-size: 36px;
   font-weight: 700;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.015em;
   color: var(--brand);
 }
 
