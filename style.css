@@ -599,6 +599,9 @@ h1, h2, h3 {
   line-height: 1.55;
 }
 
+/* Naming the card first, then what it tells you. */
+.row li b { color: var(--brand); font-weight: 700; }
+
 .row li::before {
   content: "";
   position: absolute;
@@ -621,21 +624,6 @@ h1, h2, h3 {
   width: 292px;
   height: auto;
   filter: drop-shadow(0 22px 40px rgba(2, 65, 67, 0.18));
-}
-
-/* A device with a card lifted out of another screen floating over it. The
-   stack is sized by the device; the card is positioned against it. */
-.art-stack { position: relative; }
-
-.art-stack .art-device { width: 280px; }
-
-/* Two pieces lifted out of other screens, floating clear of the device on its
-   left so the calendar behind them stays readable. They sit at different
-   heights and drift on different periods, so the group never moves as a block. */
-.art-stack .art-card,
-.art-stack .art-chat {
-  position: absolute;
-  filter: drop-shadow(0 18px 30px rgba(2, 65, 67, 0.30));
 }
 
 /* The chat is drawn rather than cropped out of the app: a question, and a reply
@@ -719,13 +707,9 @@ h1, h2, h3 {
   30%           { opacity: 1;    transform: translateY(-3px); }
 }
 
-.art-stack .art-card {
-  /* Sits over the calendar, not the monthly-pace figures at the top of the
-     screen — those are what the screenshot is there to show. */
-  /* -100 keeps it inside the art column; at -140 it sat 18px off the copy. */
-  right: -100px;
-  top: 150px;
-  width: 238px;
+/* Card surface, independent of where the card is used — over the device in the
+   insights section, or standing on its own in the AI section. */
+.art-card {
   padding: 14px 16px 16px;
   border-radius: 16px;
   background: var(--bg);
@@ -783,22 +767,42 @@ h1, h2, h3 {
   color: var(--muted);
 }
 
-.art-stack .art-chat {
-  right: -66px;
-  bottom: 12px;
-  width: 236px;
-}
-
-/* A gentler drift than the hero's: these two sit close together, and at the
-   shared -12px amplitude they could travel 24px towards each other and touch. */
-@media (prefers-reduced-motion: no-preference) {
-  .art-stack .art-card { animation: drift-y 7.5s ease-in-out -2s infinite; }
-  .art-stack .art-chat { animation: drift-y 9s ease-in-out -5s infinite; }
-}
-
 @keyframes drift-y {
   0%, 100% { translate: 0 0; }
   50%      { translate: 0 -6px; }
+}
+
+/* -- AI section: the two cards standing on their own ---------------------- */
+
+.ai-stack {
+  position: relative;
+  width: min(340px, 100%);
+  padding: 26px 0;
+}
+
+/* A tint behind them, so the pair is lit rather than floating on bare white. */
+.ai-stack::before {
+  content: "";
+  position: absolute;
+  inset: -6% -12%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(10, 112, 117, 0.13) 0%, rgba(10, 112, 117, 0) 70%);
+  filter: blur(22px);
+  pointer-events: none;
+}
+
+.ai-stack > * {
+  position: relative;
+  filter: drop-shadow(0 16px 28px rgba(2, 65, 67, 0.16));
+}
+
+/* Offset from each other, so the pair reads as a stack rather than a list. */
+.ai-stack .art-card { width: 268px; margin-right: auto; }
+.ai-stack .art-chat { width: 264px; margin: -12px 0 0 auto; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ai-stack .art-card { animation: drift-y 7.5s ease-in-out -2s infinite; }
+  .ai-stack .art-chat { animation: drift-y 9s ease-in-out -5s infinite; }
 }
 
 /* --------------------------------------------------------------------------
@@ -1097,6 +1101,8 @@ h1, h2, h3 {
   .tag { margin-inline: auto; }
   /* Undo the desktop swap — one column must read heading → screenshot. */
   .row.flip .row-art { order: 0; }
+  .ai-stack { margin-inline: auto; }
+  .ai-stack .art-card, .ai-stack .art-chat { margin-inline: auto; }
   .row p { margin-left: auto; margin-right: auto; }
   .close { padding: 72px 0; }
 }
@@ -1111,9 +1117,9 @@ h1, h2, h3 {
   .glow { width: 300px; height: 300px; }
   .way, .widget { padding: 30px 24px 28px; }
   .row-art img { width: 232px; }
-  .art-stack .art-device { width: 232px; }
-  .art-stack .art-card { width: 186px; right: -26px; top: 140px; padding: 12px 13px 13px; }
-  .art-stack .art-chat { width: 196px; right: -14px; bottom: 30px; }
+  .ai-stack { width: 100%; }
+  .ai-stack .art-card { width: 232px; padding: 12px 13px 13px; }
+  .ai-stack .art-chat { width: 228px; }
   .row p { font-size: 16.5px; }
   .store-btn img { width: 158px; }
 }
