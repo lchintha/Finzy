@@ -183,34 +183,81 @@
               or totals — asked in your own words.</li>
           </ul>
         </div>
+
         <div class="row-art reveal" style="--d:.06s">
-          <div class="ai-stack">
-            <div class="art-card" aria-hidden="true">
-              <span class="card-head">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.6l2.05 6.32a2 2 0 0 0 1.28 1.28L21.65 12l-6.32 2.05a2 2 0 0 0-1.28 1.28L12 21.65l-2.05-6.32a2 2 0 0 0-1.28-1.28L2.35 12l6.32-2.05a2 2 0 0 0 1.28-1.28z"/></svg>
-                Saving Opportunities
-              </span>
-              <span class="card-item">
-                <b>Optimise food and dining</b>
-                <em>Batch-cook your lunches instead of buying takeout.</em>
-              </span>
-              <span class="card-item">
-                <b>Refine transport habits</b>
-                <em>Combine your errands into one trip a week.</em>
-              </span>
+          <!-- Drawn from the app's AI Insights and Ask Fin screens
+               (Xpensy: app/ai-insights.tsx, app/ai-chat.tsx). -->
+          <div class="ai-art" role="img"
+               aria-label="Saving Opportunities pointing out weekday takeout lunches and short rides to work, and an Ask Fin chat about where the most money went">
+            <div class="ai-card">
+              <span class="ai-card-head"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>Saving Opportunities</span>
+              <span class="ai-tip"><b>Weekday takeout lunches</b><em>12 takeout lunches since the 1st, all Monday to Friday and about $14 each. Packing lunch on Tuesdays and Thursdays would cover almost half of them.</em></span>
+              <span class="ai-tip"><b>Short rides to work</b><em>9 Uber rides under 3 miles, most between 8 and 9am, averaging $11. A monthly bus pass covers the same trip for $34.</em></span>
             </div>
-            <div class="art-chat" aria-hidden="true">
-              <span class="bubble ask">Where did I spend the most?</span>
-              <span class="reply-row">
-                <span class="ai-dot"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.6l2.05 6.32a2 2 0 0 0 1.28 1.28L21.65 12l-6.32 2.05a2 2 0 0 0-1.28 1.28L12 21.65l-2.05-6.32a2 2 0 0 0-1.28-1.28L2.35 12l6.32-2.05a2 2 0 0 0 1.28-1.28z"/></svg></span>
-                <span class="bubble reply">Housing, then groceries.</span>
-              </span>
-              <span class="bubble ask">Compare to last month</span>
-              <span class="reply-row">
-                <span class="ai-dot"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.6l2.05 6.32a2 2 0 0 0 1.28 1.28L21.65 12l-6.32 2.05a2 2 0 0 0-1.28 1.28L12 21.65l-2.05-6.32a2 2 0 0 0-1.28-1.28L2.35 12l6.32-2.05a2 2 0 0 0 1.28-1.28z"/></svg></span>
-                <span class="bubble reply typing"><i></i><i></i><i></i></span>
-              </span>
+            <div class="ai-card ai-chat">
+              <span class="ai-card-head"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.6l2.05 6.32a2 2 0 0 0 1.28 1.28L21.65 12l-6.32 2.05a2 2 0 0 0-1.28 1.28L12 21.65l-2.05-6.32a2 2 0 0 0-1.28-1.28L2.35 12l6.32-2.05a2 2 0 0 0 1.28-1.28z"/><path d="M19 3.5v3"/><path d="M20.5 5h-3"/><path d="M5 17.5v2"/><path d="M6 18.5H4"/></svg>Ask Fin</span>
+              <span class="msg ask" style="--i:0">Where did I spend the most?</span>
+              <span class="msg reply" style="--i:1"><span class="fin-av"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.6l2.05 6.32a2 2 0 0 0 1.28 1.28L21.65 12l-6.32 2.05a2 2 0 0 0-1.28 1.28L12 21.65l-2.05-6.32a2 2 0 0 0-1.28-1.28L2.35 12l6.32-2.05a2 2 0 0 0 1.28-1.28z"/><path d="M19 3.5v3"/><path d="M20.5 5h-3"/><path d="M5 17.5v2"/><path d="M6 18.5H4"/></svg></span><span>Housing — $1,200 this month. Groceries come next at $287.</span></span>
+              <span class="msg ask" style="--i:2">Compare to last month</span>
+              <span class="msg reply" style="--i:3"><span class="fin-av"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.6l2.05 6.32a2 2 0 0 0 1.28 1.28L21.65 12l-6.32 2.05a2 2 0 0 0-1.28 1.28L12 21.65l-2.05-6.32a2 2 0 0 0-1.28-1.28L2.35 12l6.32-2.05a2 2 0 0 0 1.28-1.28z"/><path d="M19 3.5v3"/><path d="M20.5 5h-3"/><path d="M5 17.5v2"/><path d="M6 18.5H4"/></svg></span><span class="dots"><i></i><i></i><i></i></span></span>
             </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row flip">
+        <div>
+          <span class="tag reveal">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            Widgets
+          </span>
+          <h2 class="reveal" style="--d:.04s">Log it from your Home Screen.</h2>
+          <p class="reveal" style="--d:.08s">
+            Add a Finzy widget and the keypad, voice and receipt scanner are one
+            tap away — no need to open the app first.
+          </p>
+          <ul class="reveal" style="--d:.12s">
+            <li><b>Finzy.</b> This month’s spending and what is left, with
+              buttons for the keypad, voice and the receipt scanner.</li>
+            <li><b>Quick add.</b> Four tiles: the app, the keypad, voice and the
+              scanner. One tap goes straight to that screen.</li>
+            <li><b>This month.</b> What you have spent, what is left of your
+              budget, and today’s total.</li>
+          </ul>
+        </div>
+
+        <div class="row-art reveal" style="--d:.06s">
+          <!-- Drawn from the app's own widget layouts, colours and glyphs
+               (Xpensy: app/settings/widgets.tsx). Figures are illustrative. -->
+          <div class="home" role="img"
+               aria-label="Three Finzy widgets on a Home Screen: this month's spending with quick-add buttons, four quick-add tiles, and this month's total with today's spending">
+            <div class="hw combo">
+              <div>
+                <span class="hw-label">This Month</span>
+                <span class="hw-amount">$1,240.00</span>
+                <span class="hw-label">$760.00 left</span>
+                <span class="hw-bar"><i></i></span>
+              </div>
+              <div class="hw-buttons">
+                <i class="hw-btn manual"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 8h.01"/><path d="M12 12h.01"/><path d="M14 8h.01"/><path d="M16 12h.01"/><path d="M18 8h.01"/><path d="M6 8h.01"/><path d="M7 16h10"/><path d="M8 12h.01"/><rect width="20" height="16" x="2" y="4" rx="2"/></svg></i>
+                <i class="hw-btn voice"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></svg></i>
+                <i class="hw-btn scan"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><g transform="translate(6.6 6.6) scale(0.45)" stroke-width="3.5"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></g></svg></i>
+              </div>
+            </div>
+            <div class="hw capture">
+              <img class="hw-tile" src="img/widget-icon.png" alt="" width="120" height="120" loading="lazy" />
+              <i class="hw-tile manual"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 8h.01"/><path d="M12 12h.01"/><path d="M14 8h.01"/><path d="M16 12h.01"/><path d="M18 8h.01"/><path d="M6 8h.01"/><path d="M7 16h10"/><path d="M8 12h.01"/><rect width="20" height="16" x="2" y="4" rx="2"/></svg></i>
+              <i class="hw-tile voice"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></svg></i>
+              <i class="hw-tile scan"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><g transform="translate(6.6 6.6) scale(0.45)" stroke-width="3.5"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></g></svg></i>
+            </div>
+            <div class="hw month">
+              <span class="hw-label">This Month</span>
+              <span class="hw-amount">$1,240.00</span>
+              <span class="hw-label">$760.00 left</span>
+              <span class="hw-bar"><i></i></span>
+              <span class="hw-label hw-today">Today · $32.00</span>
+            </div>
+            <div class="apps"><i></i><i></i><i></i><i></i></div>
           </div>
         </div>
       </div>
@@ -343,7 +390,20 @@
     </div>
     <div class="foot-bottom">
       <span>© <span id="year">2026</span> Finzy</span>
-      <span><a href="mailto:support@usefinzy.com">support@usefinzy.com</a></span>
+      <div class="foot-meta">
+        <a href="mailto:support@usefinzy.com">support@usefinzy.com</a>
+        <nav class="foot-social" aria-label="Social">
+          <a href="https://www.instagram.com/usefinzy/" target="_blank" rel="noopener" aria-label="Finzy on Instagram">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="6"/><circle cx="12" cy="12" r="5"/><circle cx="18" cy="6" r="1.3" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@finzy.one" target="_blank" rel="noopener" aria-label="Finzy on TikTok">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+          </a>
+          <a href="https://x.com/usefinzy" target="_blank" rel="noopener" aria-label="Finzy on X">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
+          </a>
+        </nav>
+      </div>
     </div>
   </div>
 </footer>
