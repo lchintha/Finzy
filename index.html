@@ -7,8 +7,8 @@
   <meta name="description" content="Finzy is an expense tracker for iPhone and Android. Say it, snap the receipt, or just pay, and see where your money actually goes. Your expenses stay on your phone." />
   <link rel="icon" type="image/png" href="favicon.png?v=2" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2" />
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0e0f13" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#fafafc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#15171c" media="(prefers-color-scheme: dark)" />
   <link rel="canonical" href="https://usefinzy.com/" />
 
   <meta property="og:type" content="website" />
@@ -24,7 +24,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="style.css?v=3" />
+  <link rel="stylesheet" href="style.css?v=6" />
   <script>try{var t=localStorage.getItem("finzy-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   <link rel="preload" as="image" href="img/screen-home.webp" />
   <script>document.documentElement.classList.add("js");</script>
@@ -226,13 +226,32 @@
             <p>Ask Fin how you're doing and get an answer based on what you've actually spent, in everyday words.</p>
             <ul class="checks">
               <li><svg class="icon"><use href="#i-check"/></svg>Answers from your own spending</li>
-              <li><svg class="icon"><use href="#i-check"/></svg>Saving ideas made for you</li>
-              <li><svg class="icon"><use href="#i-check"/></svg>A projection for the rest of the month</li>
+              <li><svg class="icon"><use href="#i-check"/></svg>Ask follow-up questions</li>
+              <li><svg class="icon"><use href="#i-check"/></svg>Everyday words, no money jargon</li>
             </ul>
           </div>
         </article>
 
         <article class="card flip" data-reveal>
+          <div class="card-visual">
+            <div class="phone">
+              <div class="screen">
+                <img src="img/screen-insights.webp" loading="lazy" width="640" height="1389" alt="AI Insights: $2,820 expected by the end of October, what's driving it, and ideas to save" />
+              </div>
+            </div>
+          </div>
+          <div class="card-text">
+            <h3>See where your month<br /><em>is heading.</em></h3>
+            <p>AI Insights looks at what you've spent so far and shows where the month will likely end, what's pushing it up, and where you could save.</p>
+            <ul class="checks">
+              <li><svg class="icon"><use href="#i-check"/></svg>A projection for the end of the month</li>
+              <li><svg class="icon"><use href="#i-check"/></svg>What's driving your spending</li>
+              <li><svg class="icon"><use href="#i-check"/></svg>Saving ideas made for you</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card" data-reveal>
           <div class="card-visual">
             <div class="phone">
               <div class="screen">
@@ -251,7 +270,7 @@
           </div>
         </article>
 
-        <article class="card" data-reveal>
+        <article class="card flip" data-reveal>
           <div class="card-visual">
             <div class="phone">
               <div class="screen">
@@ -270,7 +289,7 @@
           </div>
         </article>
 
-        <article class="card flip" id="privacy" data-reveal>
+        <article class="card" id="privacy" data-reveal>
           <div class="card-visual center">
             <div class="vault">
               <div class="lockbox"><svg class="icon" style="stroke-width:1.8"><use href="#i-lock"/></svg></div>
@@ -386,6 +405,6 @@
 </footer>
 
 <script src="home.js?v=3" defer></script>
-<script src="theme.js?v=3" defer></script>
+<script src="theme.js?v=5" defer></script>
 </body>
 </html>

@@ -11,8 +11,8 @@
 :root {
   color-scheme: light dark;
 
-  --bg: #ffffff;
-  --gray: #f6f6f9;      /* app background */
+  --bg: #fafafc;
+  --gray: #f1f2f6;      /* app background */
   --tint: #eef6f5;      /* soft teal panel */
 
   --ink: #0f1b1a;       /* headings */
@@ -26,11 +26,11 @@
 
   --surface: #ffffff;   /* cards, bubbles, chips */
   --well: #edf0f2;      /* empty squares */
-  --head-bg: rgba(255, 255, 255, 0.86);
+  --head-bg: rgba(250, 250, 252, 0.86);
   --on-ink: #ffffff;    /* text on an --ink button */
   --brand-fill: #024143;
-  --glow-a: #dff0ee;
-  --glow-b: #eef7f6;
+  --glow-a: #c4e4e0;
+  --glow-b: #e2f1ef;
   --tint-amt: 12%;      /* icon tile tint, as in the app: 0.12 light, 0.22 dark */
   --warn-bg: #fff8e9;
   --warn-text: #3b3220;
@@ -47,26 +47,26 @@
    app's own dark palette (src/ui/tokens.ts); shadows are dropped, as in the app. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0e0f13;
-    --gray: #121318;
+    --bg: #15171c;
+    --gray: #1a1c22;
     --tint: #152120;
-    --surface: #1a1c22;
-    --well: #262a31;
+    --surface: #22252c;
+    --well: #2e323a;
 
     --ink: #f4f4f8;
     --text: #d6d8df;
     --muted: #a0a3af;
     --faint: #70747f;
-    --line: #262830;
+    --line: #2d3038;
 
     --brand: #2e9a9e;
     --accent: #3fb3b6;
     --brand-fill: #1f7b7f;
 
-    --head-bg: rgba(14, 15, 19, 0.8);
+    --head-bg: rgba(21, 23, 28, 0.8);
     --on-ink: #0e0f13;
-    --glow-a: rgba(46, 154, 158, 0.24);
-    --glow-b: rgba(46, 154, 158, 0.08);
+    --glow-a: rgba(63, 179, 182, 0.40);
+    --glow-b: rgba(63, 179, 182, 0.14);
     --tint-amt: 22%;
     --warn-bg: #2a2416;
     --warn-text: #f1e3c4;
@@ -76,26 +76,26 @@
 /* The header switch saves a choice that wins over the system setting. */
 :root[data-theme="dark"] {
   color-scheme: dark;
-    --bg: #0e0f13;
-    --gray: #121318;
+    --bg: #15171c;
+    --gray: #1a1c22;
     --tint: #152120;
-    --surface: #1a1c22;
-    --well: #262a31;
+    --surface: #22252c;
+    --well: #2e323a;
 
     --ink: #f4f4f8;
     --text: #d6d8df;
     --muted: #a0a3af;
     --faint: #70747f;
-    --line: #262830;
+    --line: #2d3038;
 
     --brand: #2e9a9e;
     --accent: #3fb3b6;
     --brand-fill: #1f7b7f;
 
-    --head-bg: rgba(14, 15, 19, 0.8);
+    --head-bg: rgba(21, 23, 28, 0.8);
     --on-ink: #0e0f13;
-    --glow-a: rgba(46, 154, 158, 0.24);
-    --glow-b: rgba(46, 154, 158, 0.08);
+    --glow-a: rgba(63, 179, 182, 0.40);
+    --glow-b: rgba(63, 179, 182, 0.14);
     --tint-amt: 22%;
     --warn-bg: #2a2416;
     --warn-text: #f1e3c4;
@@ -262,7 +262,7 @@ h1 em, h2 em, h3 em { font-style: normal; color: var(--accent); }
   content: ""; position: absolute; width: min(520px, 92%); aspect-ratio: 1; border-radius: 50%;
   background: radial-gradient(circle at 50% 50%, var(--glow-a) 0%, var(--glow-b) 55%, transparent 72%);
 }
-.hero-visual .phone { --w: 290px; transform: rotate(-5deg); }
+.hero-visual .phone { --w: 290px; }
 
 .float {
   position: absolute; z-index: 2; display: flex; align-items: center; gap: 12px;

@@ -25,7 +25,7 @@
     }
     // Keep the phone browser bar in step with the page.
     document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
-      m.setAttribute("content", dark ? "#0e0f13" : "#ffffff");
+      m.setAttribute("content", dark ? "#15171c" : "#fafafc");
     });
   }
 
