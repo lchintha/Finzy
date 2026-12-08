@@ -24,7 +24,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="style.css?v=11" />
+  <link rel="stylesheet" href="style.css?v=12" />
   <script>try{var t=localStorage.getItem("finzy-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   <link rel="preload" as="image" href="img/screen-home.webp" />
   <script>document.documentElement.classList.add("js");</script>
@@ -208,11 +208,41 @@
         </article>
 
         <article class="card flip" data-reveal>
-          <div class="card-visual">
-            <div class="phone">
-              <div class="screen" id="capture-screen">
-                <div class="layer on" data-key="say"><img src="img/screen-voice.webp" loading="lazy" width="640" height="1389" alt="Voice entry: Finzy hears 'Forty two fifty at Walmart' and logs $42.50 under Grocery" /></div>
-                <div class="layer" data-key="snap"><img src="img/screen-scan.webp" loading="lazy" width="640" height="1389" alt="Receipt scan: Finzy reads a Green Leaf Market receipt for $38.47" /></div>
+          <div class="card-visual center">
+            <div class="tap" id="capture-screen">
+              <div class="layer scene on" data-key="say" role="img" aria-label="Finzy listens as you say: Forty two at Walmart, then shows: Logged $42 at Walmart">
+                <div class="tap-stage" aria-hidden="true">
+                  <span class="say-ring"></span>
+                  <span class="say-ring two"></span>
+                  <div class="say-mic"><svg viewBox="0 0 24 24"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></svg></div>
+                  <div class="say-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  <p class="say-words"><span>&ldquo;Forty</span> <span>two</span> <span>at</span> <span>Walmart&rdquo;</span></p>
+                  <div class="tap-note">
+                    <img src="img/widget-icon.png" alt="" width="38" height="38" />
+                    <div><p><b>Finzy</b><span>now</span></p><p>Logged $42 at Walmart</p></div>
+                  </div>
+                </div>
+              </div>
+              <div class="layer scene" data-key="snap" role="img" aria-label="Finzy scans a Taco Bell receipt, marks it captured, then shows: Logged $18.50 at Taco Bell">
+                <div class="tap-stage" aria-hidden="true">
+                  <div class="snap-frame">
+                    <i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>
+                    <div class="snap-receipt">
+                      <b>TACO BELL</b>
+                      <p><i style="width:70%"></i><i></i></p>
+                      <p><i style="width:55%"></i><i></i></p>
+                      <p><i style="width:62%"></i><i></i></p>
+                      <p><i style="width:48%"></i><i></i></p>
+                      <div class="snap-total"><span>TOTAL</span><span>$18.50</span></div>
+                      <span class="snap-line"></span>
+                    </div>
+                  </div>
+                  <div class="snap-done"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Captured</div>
+                  <div class="tap-note">
+                    <img src="img/widget-icon.png" alt="" width="38" height="38" />
+                    <div><p><b>Finzy</b><span>now</span></p><p>Logged $18.50 at Taco Bell</p></div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -423,7 +453,7 @@
   </div>
 </footer>
 
-<script src="home.js?v=3" defer></script>
+<script src="home.js?v=12" defer></script>
 <script src="theme.js?v=5" defer></script>
 </body>
 </html>

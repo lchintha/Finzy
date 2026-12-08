@@ -40,21 +40,29 @@
   function show(key) {
     current = key;
     buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-key") === key)); });
-    layers.forEach(function (l) { l.classList.toggle("on", l.getAttribute("data-key") === key); });
+    layers.forEach(function (l) {
+      var on = l.getAttribute("data-key") === key;
+      l.classList.toggle("on", on);
+      // Restart the scene's animation from the top each time it is shown.
+      l.classList.remove("play");
+      if (on && !reduce) { void l.offsetWidth; l.classList.add("play"); }
+    });
   }
+  show(current);
   buttons.forEach(function (b) {
     b.addEventListener("click", function () { picked = true; show(b.getAttribute("data-key")); });
   });
-  // Until someone picks, the two take turns while the card is on screen.
+  // Until someone picks, the two take turns (one full loop each) while the card is on screen.
   var captureCard = document.getElementById("capture-screen");
   if (captureCard && !reduce && "IntersectionObserver" in window) {
     var swap = null;
     new IntersectionObserver(function (e) {
       if (e[0].isIntersecting && !picked && !swap) {
+        show(current);
         swap = setInterval(function () {
           if (picked) { clearInterval(swap); swap = null; return; }
           show(current === "say" ? "snap" : "say");
-        }, 3500);
+        }, 5000);
       } else if (!e[0].isIntersecting && swap) { clearInterval(swap); swap = null; }
     }, { threshold: 0.4 }).observe(captureCard);
   }

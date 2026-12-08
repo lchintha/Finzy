@@ -434,6 +434,128 @@ h1 em, h2 em, h3 em { font-style: normal; color: var(--accent); }
   60%, 90% { opacity: 1; transform: none; }
   98%, 100% { opacity: 0; transform: translateY(-24px); }
 }
+
+/* Say it / Snap it: two scenes on one 5s loop, swapped by the toggle.
+   A scene animates only while it has .play (added by home.js when shown);
+   without it, the base styles are the finished frame. */
+#capture-screen { position: relative; }
+.scene { position: absolute; inset: 0; opacity: 0; transition: opacity .5s var(--ease); }
+.scene.on { opacity: 1; }
+.scene .tap-stage > *, .scene .tap-stage * { animation-duration: 5s; animation-iteration-count: infinite; animation-fill-mode: both; }
+.scene:not(.play) * { animation: none !important; }
+.scene .tap-note { animation-name: scene-note; }
+
+/* Say it: the mic turns on, sound bars and rings move while it listens,
+   the words appear as they are spoken, then the expense is logged. */
+.say-mic {
+  left: 124px; top: 78px; width: 72px; height: 72px; border-radius: 50%;
+  display: grid; place-items: center; color: #fff; background: var(--accent);
+  animation-name: say-mic;
+}
+.say-mic svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.say-ring {
+  left: 124px; top: 78px; width: 72px; height: 72px; box-sizing: border-box; border-radius: 50%;
+  border: 1.5px solid var(--accent); opacity: 0; animation-name: say-ring; animation-timing-function: ease-out;
+}
+.say-ring.two { animation-name: say-ring-2; }
+.say-bars { left: 120px; top: 168px; width: 80px; height: 26px; display: flex; align-items: center; justify-content: space-between; animation-name: say-bars; }
+.say-bars i {
+  width: 4px; height: 100%; border-radius: 2px; background: var(--accent); transform: scaleY(.25);
+  animation: say-eq .9s ease-in-out infinite alternate !important;
+}
+.scene:not(.play) .say-bars i { animation: none !important; }
+.say-bars i:nth-child(2) { animation-delay: -.3s !important; }
+.say-bars i:nth-child(3) { animation-delay: -.6s !important; }
+.say-bars i:nth-child(4) { animation-delay: -.15s !important; }
+.say-bars i:nth-child(5) { animation-delay: -.45s !important; }
+.say-bars i:nth-child(6) { animation-delay: -.75s !important; }
+.say-bars i:nth-child(7) { animation-delay: -.2s !important; }
+.say-bars i:nth-child(8) { animation-delay: -.5s !important; }
+.say-bars i:nth-child(9) { animation-delay: -.8s !important; }
+.say-words { left: 0; right: 0; top: 212px; margin: 0; text-align: center; font-size: 18px; font-weight: 700; color: var(--ink); }
+.say-words span { display: inline-block; animation-name: say-word; }
+.say-words span:nth-child(2) { animation-delay: .18s; }
+.say-words span:nth-child(3) { animation-delay: .36s; }
+.say-words span:nth-child(4) { animation-delay: .54s; }
+
+@keyframes say-mic {
+  0%, 4% { background: var(--surface); color: var(--accent); transform: scale(1); }
+  8% { background: var(--accent); color: #fff; transform: scale(1.06); }
+  10%, 54% { background: var(--accent); color: #fff; transform: scale(1); }
+  60%, 100% { background: var(--surface); color: var(--accent); transform: scale(1); }
+}
+@keyframes say-ring {
+  0%, 8% { opacity: 0; transform: scale(1); }
+  8.1% { opacity: .45; transform: scale(1); }
+  30% { opacity: 0; transform: scale(1.8); }
+  30.1% { opacity: .45; transform: scale(1); }
+  52%, 100% { opacity: 0; transform: scale(1.8); }
+}
+@keyframes say-ring-2 {
+  0%, 19% { opacity: 0; transform: scale(1); }
+  19.1% { opacity: .45; transform: scale(1); }
+  41% { opacity: 0; transform: scale(1.8); }
+  41.1% { opacity: .35; transform: scale(1); }
+  58%, 100% { opacity: 0; transform: scale(1.6); }
+}
+@keyframes say-bars { 0%, 6% { opacity: 0; } 10%, 52% { opacity: 1; } 58%, 100% { opacity: 0; } }
+@keyframes say-eq { from { transform: scaleY(.2); } to { transform: scaleY(1); } }
+@keyframes say-word {
+  0%, 14% { opacity: 0; transform: translateY(6px); }
+  19%, 90% { opacity: 1; transform: none; }
+  96%, 100% { opacity: 0; transform: none; }
+}
+
+/* Snap it: a line sweeps down the receipt, it is marked captured,
+   then the expense is logged. */
+.snap-frame { left: 88px; top: 86px; width: 144px; height: 190px; box-sizing: border-box; padding: 12px; }
+.snap-frame > i { position: absolute; width: 20px; height: 20px; border: 0 solid var(--accent); }
+.snap-frame .tl { top: 0; left: 0; border-top-width: 2.5px; border-left-width: 2.5px; border-top-left-radius: 8px; }
+.snap-frame .tr { top: 0; right: 0; border-top-width: 2.5px; border-right-width: 2.5px; border-top-right-radius: 8px; }
+.snap-frame .bl { bottom: 0; left: 0; border-bottom-width: 2.5px; border-left-width: 2.5px; border-bottom-left-radius: 8px; }
+.snap-frame .br { bottom: 0; right: 0; border-bottom-width: 2.5px; border-right-width: 2.5px; border-bottom-right-radius: 8px; }
+.snap-receipt {
+  position: relative; height: 100%; box-sizing: border-box; overflow: hidden;
+  display: flex; flex-direction: column; gap: 8px; padding: 12px 13px;
+  border-radius: 10px; background: var(--surface); border: 1px solid var(--line);
+}
+.snap-receipt b { text-align: center; font-size: 11px; font-weight: 800; letter-spacing: .08em; color: var(--ink); margin-bottom: 2px; }
+.snap-receipt p { margin: 0; display: flex; justify-content: space-between; }
+.snap-receipt p i { height: 5px; width: 18%; border-radius: 3px; background: color-mix(in srgb, var(--muted) 22%, transparent); }
+.snap-total {
+  margin-top: auto; padding-top: 7px; border-top: 1px dashed var(--line);
+  display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 800; color: var(--ink);
+}
+.snap-line {
+  position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--accent);
+  box-shadow: 0 0 8px var(--accent); opacity: 0; animation-name: snap-line; animation-timing-function: ease-in-out;
+}
+.snap-done {
+  left: 110px; top: 162px; width: 100px; height: 34px; border-radius: 999px;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  background: var(--accent); color: #fff; font-size: 13px; font-weight: 800;
+  box-shadow: var(--tap-shadow-sm); animation-name: snap-done;
+}
+.snap-done svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+@keyframes snap-line {
+  0%, 6% { opacity: 0; transform: translateY(0); }
+  9% { opacity: 1; transform: translateY(6px); }
+  40% { opacity: 1; transform: translateY(158px); }
+  43%, 100% { opacity: 0; transform: translateY(164px); }
+}
+@keyframes snap-done {
+  0%, 44% { opacity: 0; transform: scale(.6); }
+  50% { opacity: 1; transform: scale(1.08); }
+  54%, 90% { opacity: 1; transform: scale(1); }
+  96%, 100% { opacity: 0; transform: scale(1); }
+}
+@keyframes scene-note {
+  0%, 60% { opacity: 0; transform: translateY(-24px); }
+  68%, 90% { opacity: 1; transform: none; }
+  97%, 100% { opacity: 0; transform: translateY(-24px); }
+}
+
 @media (max-width: 900px) { .tap { --s: 1.05; } }
 @media (max-width: 520px) { .tap { --s: .88; } }
 
