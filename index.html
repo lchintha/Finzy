@@ -24,7 +24,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="style.css?v=6" />
+  <link rel="stylesheet" href="style.css?v=11" />
   <script>try{var t=localStorage.getItem("finzy-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   <link rel="preload" as="image" href="img/screen-home.webp" />
   <script>document.documentElement.classList.add("js");</script>
@@ -168,11 +168,30 @@
       <div class="cards">
 
         <article class="card" data-reveal>
-          <div class="card-visual">
-            <div class="phone">
-              <div class="screen">
-                <img src="img/screen-autolog.webp" loading="lazy" width="640" height="1389" alt="Auto-log: pay with Apple Pay and Finzy logs $6.45 at Starbucks" />
-                <span class="island" aria-hidden="true"></span>
+          <div class="card-visual center">
+            <div class="tap" role="img" aria-label="A phone taps a card reader to pay $6.45, then Finzy shows: Logged $6.45 at Starbucks">
+              <div class="tap-stage" aria-hidden="true">
+                <div class="tap-reader">
+                  <div class="tap-display">
+                    <span class="tap-amount">$6.45</span>
+                    <svg class="tap-paid" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                  </div>
+                  <div class="tap-keys"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                </div>
+                <span class="tap-wave"></span>
+                <span class="tap-wave two"></span>
+                <div class="tap-phone">
+                  <span class="tap-notch"></span>
+                  <svg class="tap-nfc" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.8"/><path d="M9.35 8.28a5 5 0 0 1 0 7.44M12.02 5.31a9 9 0 0 1 0 13.38M14.7 2.34a13 13 0 0 1 0 19.32"/></svg>
+                  <div class="tap-card"><i></i><b></b></div>
+                </div>
+                <div class="tap-note">
+                  <img src="img/widget-icon.png" alt="" width="38" height="38" />
+                  <div>
+                    <p><b>Finzy</b><span>now</span></p>
+                    <p>Logged $6.45 at Starbucks</p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
