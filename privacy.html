@@ -32,12 +32,12 @@
   <main class="doc-body">
 
   <h1>Privacy Policy</h1>
-  <p class="last-updated">Last updated: August 20, 2026</p>
+  <p class="last-updated">Last updated: December 8, 2026</p>
 
   <p>This Privacy Policy explains how <strong>Finzy</strong> ("Finzy", "we", "our", or "the app") handles your information. It applies to the Finzy mobile app for iOS and Android.</p>
 
   <div class="callout good">
-    <strong>The short version:</strong> Finzy is offline-first. Every expense you log is stored on your own device and the app works fully without an account or an internet connection. Data leaves your device in only three situations, all of which you choose: you turn on <strong>Cloud Backup</strong>, you use an <strong>AI feature</strong> (AI Insights, Ask AI, voice entry or receipt scanning), or you <strong>export</strong> a file yourself. We show no ads, use no analytics or tracking SDKs, and never sell your data.
+    <strong>The short version:</strong> Finzy is offline-first. Every expense you log is stored on your own device and the app works fully without an account or an internet connection. Data leaves your device in only these situations: <strong>Device Backup</strong> saves a copy to your own iCloud (iPhone) or Google Drive (Android) account, which we never see; you use an <strong>AI feature</strong> (AI Insights, Ask AI, voice entry or receipt scanning); you <strong>export</strong> a file yourself; or you turned on our older email <strong>Cloud Backup</strong> in an earlier version. Finzy also sends anonymous usage counts, such as "an expense was added", that never include your spending details, name or email. We show no ads, use no advertising or tracking SDKs, and never sell your data.
   </div>
 
   <h2>1. Summary of Data Handling</h2>
@@ -54,9 +54,14 @@
       <td>Always</td>
     </tr>
     <tr>
+      <td>A copy of those records</td>
+      <td>Your own iCloud (iPhone) or Google Drive (Android) account. We never receive it</td>
+      <td>About once a day while Auto backup is on (on by default), or when you tap Back up now</td>
+    </tr>
+    <tr>
       <td>The same records, plus your email address</td>
       <td>Our cloud backup provider (Supabase)</td>
-      <td>Only if you turn on Cloud Backup</td>
+      <td>Only if you turned on email Cloud Backup in an earlier version</td>
     </tr>
     <tr>
       <td>Spending figures, or a receipt photo, or a voice transcript</td>
@@ -74,7 +79,12 @@
       <td>Only when you tap Export</td>
     </tr>
     <tr>
-      <td>Usage analytics, advertising identifiers, crash telemetry</td>
+      <td>Anonymous usage events (for example "expense added" or "chart opened") and the random install identifier</td>
+      <td>Our analytics provider (PostHog)</td>
+      <td>As you use the app</td>
+    </tr>
+    <tr>
+      <td>Advertising identifiers, crash telemetry</td>
       <td>Nowhere — not collected</td>
       <td>Never</td>
     </tr>
@@ -92,19 +102,38 @@
     <li>Your display name, preferred currency, theme and language settings</li>
     <li>Cached AI Insights results, so the same month does not have to be re-analysed</li>
   </ul>
-  <p>If you never turn on Cloud Backup and never use an AI feature, this data never leaves your device.</p>
+  <p>If you turn off Device Backup, never turned on Cloud Backup and never use an AI feature, this data never leaves your device.</p>
 
   <div class="callout">
-    <strong>Important:</strong> Data stored only on your device is permanently lost if you delete the app, lose the device, or move to a new one — unless you have turned on Cloud Backup or exported a copy using Export Data. We cannot recover data that was never backed up, because we never had it.
+    <strong>Important:</strong> Data stored only on your device is permanently lost if you delete the app, lose the device, or move to a new one — unless you have a Device Backup in your iCloud or Google Drive, or exported a copy using Export Data. We cannot recover data that was never backed up, because we never had it.
   </div>
 
-  <h2>3. Cloud Backup (Optional)</h2>
-  <p>Cloud Backup is off unless you switch it on. It exists so your expenses survive a lost or replaced phone.</p>
-
-  <h3>3.1 Signing in</h3>
+  <h2>3. Device Backup (iCloud and Google Drive)</h2>
+  <p>Device Backup keeps a copy of your Finzy data in a cloud account you already own, so your expenses survive a lost or replaced phone. It needs no Finzy account, and <strong>we never receive, see or store these backups</strong>.</p>
+  <h3>3.1 What is backed up</h3>
+  <p>Each backup is a copy of the Finzy database on your device, which holds everything listed in Section 2, plus a small file describing it: when it was made, how many expenses it holds, the app version, and your device's model name so you can tell backups apart. Finzy keeps the three newest backups and deletes older ones.</p>
+  <h3>3.2 Where it is stored</h3>
+  <ul>
+    <li><strong>iPhone:</strong> in Finzy's own folder in your iCloud account, stored by Apple under <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple's privacy policy</a>. It counts toward your iCloud storage.</li>
+    <li><strong>Android:</strong> in a hidden Finzy folder in your Google Drive, stored by Google under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's privacy policy</a>. It counts toward your Google storage. Finzy asks Google for access to that one folder only and cannot see, open or change any other file in your Drive.</li>
+  </ul>
+  <p>Backups are encrypted in transit and stored with the encryption Apple or Google applies to your account. Finzy adds no encryption of its own.</p>
+  <h3>3.3 When it runs</h3>
+  <p>Auto backup is on by default. It makes at most one backup a day, only when something has changed, usually when you leave the app. You can also tap <strong>Back up now</strong>, or turn Auto backup off, from <strong>Profile → iCloud Backup</strong> (iPhone) or <strong>Profile → Google Drive Backup</strong> (Android). On Android, nothing is backed up until you connect your Google account and allow access.</p>
+  <h3>3.4 Restoring and deleting</h3>
+  <p>Restoring a backup replaces the data on your device with the copy you choose. On a new install, Finzy offers to restore your newest backup on the first screen.</p>
+  <p>To delete your backups:</p>
+  <ul>
+    <li><strong>iPhone:</strong> Settings → your name → iCloud → Manage storage → Finzy → Delete data.</li>
+    <li><strong>Android:</strong> in the Google Drive app or website, open Settings → Manage apps → Finzy → Delete hidden app data. You can also remove Finzy's access to your Drive at any time from your Google Account's security settings.</li>
+  </ul>
+  <h2>4. Cloud Backup (Earlier Versions)</h2>
+  <p>Cloud Backup with email sign-in is no longer offered. If you turned it on in an earlier version, your device may keep uploading to it as described below. The in-app Cloud Backup screen has been retired, so to sign out, clear your cloud data or delete your account, email us at <a href="mailto:support@usefinzy.com">support@usefinzy.com</a> and we will do it within 30 days.</p>
+  
+  <h3>4.1 Signing in</h3>
   <p>To back up, you sign in with your email address. We send a six-digit code to that address and you enter it in the app — there is no password to create or remember. We store your email address to identify your account, and the display name you choose so it can appear on your other devices.</p>
 
-  <h3>3.2 What is uploaded</h3>
+  <h3>4.2 What is uploaded</h3>
   <p>While backup is on, the app uploads and keeps in sync:</p>
   <ul>
     <li>Expenses — amount, currency, category, note, date and time, and whether they came from a recurring expense</li>
@@ -113,15 +142,15 @@
   </ul>
   <p>Deletions are synced as well, so removing an expense on one device removes it everywhere.</p>
 
-  <h3>3.3 Who stores it</h3>
+  <h3>4.3 Who stores it</h3>
   <p>Backups are stored with <strong>Supabase</strong>, our database and authentication provider, acting as a processor on our behalf. Data is encrypted in transit (HTTPS/TLS) and encrypted at rest by the provider. Database access rules restrict every record to the account that created it.</p>
 
   <div class="callout">
     <strong>Please note:</strong> Cloud Backup is <em>not</em> end-to-end encrypted. Your backed-up records are stored in a form that we, as the operator of the service, could technically access. We access them only where strictly necessary to operate, secure or debug the service, or where the law requires it — never to profile you, market to you, or share with third parties.
   </div>
 
-  <h3>3.4 Staying in control</h3>
-  <p>From <strong>Settings → Cloud Backup</strong> you can at any time:</p>
+  <h3>4.4 Staying in control</h3>
+  <p>Earlier versions of the app let you, from <strong>Settings → Cloud Backup</strong>:</p>
   <ul>
     <li><strong>Pause backup</strong> — new changes stop being uploaded; your device data is untouched</li>
     <li><strong>Sign out</strong> — this device stops syncing; your expenses stay on the device</li>
@@ -130,28 +159,28 @@
   </ul>
   <p>Deletions are immediate and irreversible. Residual copies may persist in encrypted infrastructure backups for up to 30 days before being overwritten in the normal course of operation.</p>
 
-  <h2>4. AI Features (Optional)</h2>
+  <h2>5. AI Features (Optional)</h2>
   <p>Finzy has four features that use artificial intelligence. All four are optional, none run in the background, and each one only sends data at the moment you ask it to.</p>
 
-  <h3>4.1 How requests are handled</h3>
+  <h3>5.1 How requests are handled</h3>
   <p>The app does not talk to the AI provider directly. Requests pass through a small processing service we operate on <strong>Cloudflare Workers</strong>, which attaches our API credentials, applies a daily usage limit, and forwards the request to the <strong>Google Gemini API</strong>. The service does not require or receive your name, email address or account.</p>
 
-  <h3>4.2 AI Insights</h3>
+  <h3>5.2 AI Insights</h3>
   <p>When you tap to analyse a month, the app sends: transaction amounts, dates, weekday and hour, categories, any notes you have written, your budgets, your monthly income if you have set one, your currency, and your chosen language. The first time you use the feature, the app shows you exactly what will be shared and asks you to confirm.</p>
 
-  <h3>4.3 Ask AI</h3>
+  <h3>5.3 Ask AI</h3>
   <p>Your typed question is sent along with a summary of your spending for context — recent transactions and category-level totals. The conversation for the current month is kept on your device so you can scroll back, and you can delete it at any time from the chat screen.</p>
 
-  <h3>4.4 Voice entry</h3>
-  <p>When you speak an expense, your device's built-in speech recognition converts the audio to text. That <strong>text transcript</strong> — not the audio — is then sent to be turned into an amount, a merchant and a category. See Section 5 for how the audio itself is handled.</p>
+  <h3>5.4 Voice entry</h3>
+  <p>When you speak an expense, your device's built-in speech recognition converts the audio to text. That <strong>text transcript</strong> — not the audio — is then sent to be turned into an amount, a merchant and a category. See Section 6 for how the audio itself is handled.</p>
 
-  <h3>4.5 Receipt scanning</h3>
+  <h3>5.5 Receipt scanning</h3>
   <p>When you scan a receipt, the photo is resized on your device and the <strong>image is transmitted</strong> for reading, together with a list of your category names so the result can be matched to one. The photo is used for that single request. Finzy does not save the photo, add it to your library, or attach it to the expense.</p>
 
-  <h3>4.6 Caching and limits</h3>
-  <p>To avoid repeating identical work, an AI response may be cached by our processing service for up to six hours, keyed by a one-way hash of the request. A random <strong>install identifier</strong> generated on your device is sent with AI requests solely to count them against a daily limit; the counter expires automatically. This identifier is not linked to your name, email or account, and is not used for advertising, profiling or tracking.</p>
+  <h3>5.6 Caching and limits</h3>
+  <p>To avoid repeating identical work, an AI response may be cached by our processing service for up to six hours, keyed by a one-way hash of the request. A random <strong>install identifier</strong> generated on your device is sent with AI requests solely to count them against a daily limit; the counter expires automatically. This identifier is not linked to your name, email or account, and is not used for advertising, profiling or tracking. The same identifier is attached to anonymous usage analytics (Section 9).</p>
 
-  <h3>4.7 The AI provider</h3>
+  <h3>5.7 The AI provider</h3>
   <p>Google processes this data under its own terms:</p>
   <ul>
     <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a></li>
@@ -160,73 +189,78 @@
   </ul>
   <p>If you never open an AI feature, no spending data is ever sent for AI processing.</p>
 
-  <h2>5. Microphone, Speech and Camera</h2>
+  <h2>6. Microphone, Speech and Camera</h2>
 
-  <h3>5.1 Microphone and speech recognition</h3>
+  <h3>6.1 Microphone and speech recognition</h3>
   <p>The microphone is used only while you are actively recording a voice entry, and only after you grant permission. Finzy does not record in the background and does not save audio files.</p>
   <p>Speech is converted to text by your operating system's speech recognition service (Apple on iOS, Google on Android). Depending on your device, language and system settings, that service may perform the conversion on the device or may send the audio to the platform provider's servers for processing. That handling is governed by <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple's</a> or <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's</a> privacy policy, not ours. Finzy itself neither stores your audio nor transmits it to our own services.</p>
 
-  <h3>5.2 Camera and photos</h3>
+  <h3>6.2 Camera and photos</h3>
   <p>The camera is used only when you open the receipt scanner, and photo library access only when you pick an existing receipt image. Finzy does not browse, index or upload your photo library. The selected image is used for a single receipt-reading request and is not stored by us afterwards.</p>
 
-  <h2>6. Notifications</h2>
+  <h2>7. Notifications</h2>
   <p>If you allow notifications, Finzy schedules reminders <strong>locally on your device</strong> — for expenses you have marked as recurring, and optionally when your Monthly Rewind is ready. No push server is involved and no notification data leaves your device. You can turn notifications off at any time in your device settings.</p>
 
-  <h2>7. Data Exports</h2>
+  <h2>8. Data Exports</h2>
   <p>Export Data generates a CSV file of your transactions for the range you select and hands it to your device's share sheet. You choose the destination. We do not receive, see or store exported files, and once a file leaves the app it is governed by the privacy practices of wherever you sent it.</p>
 
-  <h2>8. What We Do Not Do</h2>
+  <h2>9. Anonymous Usage Analytics</h2>
+  <p>Release versions of Finzy send anonymous usage events to <strong>PostHog</strong>, a product analytics service, so we can see which features are used and where people get stuck. An event names what happened, such as an expense being added and how (typed, spoken, scanned or auto-logged), a screen being opened, a feature being turned on, or a setting changing (theme, language or currency). PostHog's software adds basic technical details such as your platform, app version, device model, operating system version and language.</p>
+  <p>Every event is tied only to the random install identifier described in Section 5.6. Events never include amounts, notes, merchant names, receipt photos, what you say or ask, your name or your email. We never identify you in PostHog, do not look up your location from your IP address, and do not record your screen. Events are stored by PostHog in the United States under <a href="https://posthog.com/privacy" target="_blank" rel="noopener">PostHog's privacy policy</a>.</p>
+  <h2>10. What We Do Not Do</h2>
   <ul>
     <li>We do not show advertising or work with advertising networks</li>
-    <li>We do not use analytics, attribution or crash-reporting SDKs</li>
+    <li>We do not use advertising, attribution or crash-reporting SDKs, and our usage analytics never include your spending details, name or email</li>
     <li>We do not track you across other apps or websites, and we do not build advertising profiles</li>
     <li>We do not sell, rent or share your personal information for money or for cross-context behavioural advertising</li>
     <li>We do not access your contacts, calendar, location or health data</li>
     <li>We do not connect to your bank or read your financial accounts</li>
   </ul>
 
-  <h2>9. Legal Bases for Processing (EEA/UK)</h2>
+  <h2>11. Legal Bases for Processing (EEA/UK)</h2>
   <p>Where the GDPR or UK GDPR applies, we rely on:</p>
   <ul>
     <li><strong>Contract</strong> — to operate Cloud Backup and keep your devices in sync once you have signed in</li>
     <li><strong>Consent</strong> — for AI features, microphone, camera and notifications, each requested in-app and withdrawable at any time</li>
-    <li><strong>Legitimate interests</strong> — to keep the service secure and to prevent abuse of our AI usage limits</li>
+    <li><strong>Legitimate interests</strong> — to keep the service secure, to prevent abuse of our AI usage limits, and to understand which features are used through anonymous usage analytics</li>
   </ul>
 
-  <h2>10. Your Rights</h2>
+  <h2>12. Your Rights</h2>
   <p>Depending on where you live, you may have the right to access, correct, delete, restrict or object to the processing of your personal data, and to receive a copy in a portable format. Finzy is built so you can exercise most of these yourself, immediately:</p>
   <ul>
     <li><strong>Access and portability</strong> — Settings → Export Data produces a complete CSV of your transactions</li>
     <li><strong>Correction</strong> — every record in the app is editable</li>
-    <li><strong>Deletion</strong> — delete individual records in the app, use Clear cloud data to erase your backup, or Delete my account to erase everything</li>
+    <li><strong>Deletion</strong> — delete individual records in the app, delete your Device Backups as described in Section 3.4, or email us to erase an older Cloud Backup account and everything in it</li>
     <li><strong>Withdrawing consent</strong> — stop using AI features, or revoke microphone, camera or notification permissions in your device settings</li>
   </ul>
-  <p>For anything you cannot do in the app, contact us at the address in Section 15. We respond within 30 days. You also have the right to complain to your local data protection authority.</p>
+  <p>For anything you cannot do in the app, contact us at the address in Section 18. We respond within 30 days. You also have the right to complain to your local data protection authority.</p>
   <p>California residents: we do not sell or share personal information as those terms are defined by the CCPA/CPRA, and we do not discriminate against users who exercise their privacy rights.</p>
 
-  <h2>11. International Transfers</h2>
-  <p>Our service providers — Supabase, Cloudflare and Google — operate globally, so data processed through Cloud Backup or AI features may be handled on servers outside your country, including in the United States. Where required, these transfers rely on the European Commission's Standard Contractual Clauses or an equivalent safeguard offered by the provider.</p>
+  <h2>13. International Transfers</h2>
+  <p>Our service providers — Supabase, Cloudflare, Google and PostHog — operate globally, so data processed through Cloud Backup, AI features or usage analytics may be handled on servers outside your country, including in the United States. Where required, these transfers rely on the European Commission's Standard Contractual Clauses or an equivalent safeguard offered by the provider.</p>
 
-  <h2>12. Data Retention</h2>
+  <h2>14. Data Retention</h2>
   <ul>
     <li><strong>On your device</strong> — kept until you delete the record or uninstall the app</li>
-    <li><strong>Cloud Backup</strong> — kept while your account is active, and deleted when you clear your cloud data or delete your account</li>
+    <li><strong>Device Backup</strong> — kept in your own iCloud or Google Drive; Finzy keeps the three newest and removes older ones, and you can delete them at any time</li>
+    <li><strong>Cloud Backup (earlier versions)</strong> — kept while your account is active, and deleted when you ask us to clear your cloud data or delete your account</li>
     <li><strong>AI request caches</strong> — automatically expire within hours</li>
     <li><strong>Daily usage counters</strong> — automatically expire within about a day</li>
+    <li><strong>Usage analytics</strong> — kept by PostHog, tied only to the random install identifier</li>
     <li><strong>Receipt photos and voice recordings</strong> — not retained by us at all</li>
   </ul>
 
-  <h2>13. Security</h2>
+  <h2>15. Security</h2>
   <p>Your data is stored in an SQLite database on your device, protected by your device's own passcode, biometrics and encryption. Sign-in credentials are held in the device keychain and encrypted with a key that never leaves it. All network traffic uses HTTPS/TLS. Backed-up records are encrypted at rest by our provider and isolated per account.</p>
   <p>No system is perfectly secure, so please keep your device software up to date and protect the email account you use to sign in — anyone with access to it could request a sign-in code.</p>
 
-  <h2>14. Children's Privacy</h2>
+  <h2>16. Children's Privacy</h2>
   <p>Finzy is not directed at children under 13 (or under 16 in the EEA/UK), and we do not knowingly collect data from them. If you believe a child has provided us with personal data, contact us and we will delete it.</p>
 
-  <h2>15. Changes to This Policy</h2>
+  <h2>17. Changes to This Policy</h2>
   <p>If we make material changes, we will update the "Last updated" date above and, where the change is significant, tell you in the app. Continued use after a change constitutes acceptance of the updated policy.</p>
 
-  <h2>16. Contact</h2>
+  <h2>18. Contact</h2>
   <p>Questions, requests or complaints about this Privacy Policy:<br>
   <a href="mailto:support@usefinzy.com">support@usefinzy.com</a></p>
 
