@@ -44,10 +44,15 @@
   <h2>Common questions</h2>
 
   <h3>Do I need an account?</h3>
-  <p>No. Finzy works completely offline and needs no sign-up. An account is only needed if you want Cloud Backup so your expenses survive a lost or replaced phone.</p>
+  <p>No. Finzy works completely offline and needs no sign-up. Backups use the iCloud or Google account already on your phone.</p>
 
   <h3>How do I move my data to a new phone?</h3>
-  <p>Turn on <strong>Settings → Cloud Backup</strong> on your old phone and wait for it to finish. On the new phone, choose <em>I already have an account</em> during setup and sign in with the same email. If you would rather not use an account, use <strong>Settings → Export Data</strong> to save a CSV copy — note that a CSV export is a record of your spending, not a file the app can re-import.</p>
+  <p>Finzy backs up once a day on its own. To be sure your latest expenses are in the backup, open it on your old phone and tap <strong>Back up now</strong>:</p>
+  <ul>
+    <li><strong>iPhone</strong> — Profile → iCloud Backup. On the new iPhone, sign in to the same iCloud, install Finzy and tap <em>Restore my data</em> on the first screen.</li>
+    <li><strong>Android</strong> — Profile → Google Drive Backup (tap <em>Connect Google Drive</em> first if asked). On the new phone, install Finzy, tap <em>Restore from Google Drive</em> on the first screen and pick the same Google account.</li>
+  </ul>
+  <p>A backup made on an iPhone can't be restored on Android, or the other way around. You can also use <strong>Settings → Export Data</strong> to save a CSV copy — note that a CSV export is a record of your spending, not a file the app can re-import.</p>
 
   <h3>Voice entry or receipt scanning is not working</h3>
   <p>Both features need an internet connection and the relevant permission. Check that Finzy has microphone (and speech recognition) or camera access in your device settings. There is also a daily limit on AI requests; if you hit it, it resets the next day. You can always add the expense manually in the meantime.</p>
@@ -61,9 +66,6 @@
   <h3>A scanned receipt or spoken expense came out wrong</h3>
   <p>Every scanned or spoken entry opens as a draft so you can correct it before saving. If a total is read incorrectly, just edit the amount and save.</p>
 
-  <h3>I did not receive my sign-in code</h3>
-  <p>Check your spam folder and confirm the address you entered. Codes expire after a short time — request a new one if it has been sitting a while. Repeated attempts in quick succession are rate limited; wait a few minutes and try again.</p>
-
   <h3>Does Finzy connect to my bank?</h3>
   <p>No. Finzy never asks for bank credentials and has no access to your accounts. Every expense is one you record yourself.</p>
 
@@ -72,13 +74,13 @@
   <ul>
     <li><strong>Delete a single expense</strong> — open it and tap Delete Expense.</li>
     <li><strong>Delete everything on the device</strong> — uninstall the app. Local data is removed with it.</li>
-    <li><strong>Delete your cloud backup</strong> — Settings → Cloud Backup → <em>Clear cloud data</em>. This erases your backed-up records but keeps your account.</li>
-    <li><strong>Delete your account entirely</strong> — Settings → Cloud Backup → <em>Delete my account</em>. This permanently erases your account and everything backed up to it, on every device signed into it.</li>
+    <li><strong>Delete your backups on iPhone</strong> — Settings → your name → iCloud → Manage storage → Finzy → Delete data.</li>
+    <li><strong>Delete your backups on Android</strong> — in Google Drive, open Settings → Manage apps → Finzy → Delete hidden app data.</li>
   </ul>
-  <p>If you cannot access the app and need your account deleted, email us from the address you signed up with and we will take care of it.</p>
+  <p>If you signed up for email Cloud Backup in an earlier version, email us from that address and we will delete your account and everything backed up to it.</p>
 
   <h2>Privacy at a glance</h2>
-  <p>Finzy shows no ads, uses no analytics or tracking SDKs, and never sells your data. Expenses live on your device unless you turn on Cloud Backup. AI features send data only when you use them, and only after you confirm. The full detail is in our <a href="privacy.html">Privacy Policy</a>.</p>
+  <p>Finzy shows no ads, uses no tracking or advertising SDKs, and never sells your data. Expenses live on your device, with a daily backup to your own iCloud or Google Drive. AI features send data only when you use them, and only after you confirm. Anonymous usage counts never include your spending details. The full detail is in our <a href="privacy.html">Privacy Policy</a>.</p>
 
   <h2>Contact</h2>
   <p><a href="mailto:support@usefinzy.com">support@usefinzy.com</a></p>
