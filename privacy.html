@@ -56,7 +56,7 @@
     <tr>
       <td>A copy of those records</td>
       <td>Your own iCloud (iPhone) or Google Drive (Android) account. We never receive it</td>
-      <td>About once a day while Auto backup is on (on by default), or when you tap Back up now</td>
+      <td>About once a day if you turn on Auto backup, or when you tap Back up now</td>
     </tr>
     <tr>
       <td>The same records, plus your email address</td>
@@ -111,7 +111,7 @@
   <h2>3. Device Backup (iCloud and Google Drive)</h2>
   <p>Device Backup keeps a copy of your Finzy data in a cloud account you already own, so your expenses survive a lost or replaced phone. It needs no Finzy account, and <strong>we never receive, see or store these backups</strong>.</p>
   <h3>3.1 What is backed up</h3>
-  <p>Each backup is a copy of the Finzy database on your device, which holds everything listed in Section 2, plus a small file describing it: when it was made, how many expenses it holds, the app version, and your device's model name so you can tell backups apart. Finzy keeps the three newest backups and deletes older ones.</p>
+  <p>Each backup is a copy of the Finzy database on your device, which holds everything listed in Section 2, plus a small file describing it: when it was made, how many expenses it holds, the app version, and your device's model name so you can tell backups apart. Finzy keeps only the newest backup and replaces it each time.</p>
   <h3>3.2 Where it is stored</h3>
   <ul>
     <li><strong>iPhone:</strong> in Finzy's own folder in your iCloud account, stored by Apple under <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple's privacy policy</a>. It counts toward your iCloud storage.</li>
@@ -119,11 +119,12 @@
   </ul>
   <p>Backups are encrypted in transit and stored with the encryption Apple or Google applies to your account. Finzy adds no encryption of its own.</p>
   <h3>3.3 When it runs</h3>
-  <p>Auto backup is on by default. It makes at most one backup a day, only when something has changed, usually when you leave the app. You can also tap <strong>Back up now</strong>, or turn Auto backup off, from <strong>Profile → iCloud Backup</strong> (iPhone) or <strong>Profile → Google Drive Backup</strong> (Android). On Android, nothing is backed up until you connect your Google account and allow access.</p>
+  <p>Auto backup is off until you turn it on. Then it makes at most one backup a day, only when something has changed, usually when you leave the app. You can also tap <strong>Back up now</strong>, or turn Auto backup on or off, from <strong>Profile → iCloud Backup</strong> (iPhone) or <strong>Profile → Google Drive Backup</strong> (Android). On Android, nothing is backed up until you connect your Google account and allow access.</p>
   <h3>3.4 Restoring and deleting</h3>
   <p>Restoring a backup replaces the data on your device with the copy you choose. On a new install, Finzy offers to restore your newest backup on the first screen.</p>
-  <p>To delete your backups:</p>
+  <p>To delete your backup:</p>
   <ul>
+    <li><strong>In Finzy:</strong> Profile → iCloud Backup or Google Drive Backup → Delete backup. This also turns Auto backup off.</li>
     <li><strong>iPhone:</strong> Settings → your name → iCloud → Manage storage → Finzy → Delete data.</li>
     <li><strong>Android:</strong> in the Google Drive app or website, open Settings → Manage apps → Finzy → Delete hidden app data. You can also remove Finzy's access to your Drive at any time from your Google Account's security settings.</li>
   </ul>
@@ -242,7 +243,7 @@
   <h2>14. Data Retention</h2>
   <ul>
     <li><strong>On your device</strong> — kept until you delete the record or uninstall the app</li>
-    <li><strong>Device Backup</strong> — kept in your own iCloud or Google Drive; Finzy keeps the three newest and removes older ones, and you can delete them at any time</li>
+    <li><strong>Device Backup</strong> — kept in your own iCloud or Google Drive; Finzy keeps only the newest, and you can delete it at any time</li>
     <li><strong>Cloud Backup (earlier versions)</strong> — kept while your account is active, and deleted when you ask us to clear your cloud data or delete your account</li>
     <li><strong>AI request caches</strong> — automatically expire within hours</li>
     <li><strong>Daily usage counters</strong> — automatically expire within about a day</li>
