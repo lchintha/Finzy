@@ -32,12 +32,12 @@
   <main class="doc-body">
 
   <h1>Privacy Policy</h1>
-  <p class="last-updated">Last updated: December 24, 2026</p>
+  <p class="last-updated">Last updated: December 25, 2026</p>
 
   <p>This Privacy Policy explains how <strong>Finzy</strong> ("Finzy", "we", "our", or "the app") handles your information. It applies to the Finzy mobile app for iOS and Android.</p>
 
   <div class="callout good">
-    <strong>The short version:</strong> Finzy is offline-first. Every expense you log is stored on your own device and the app works fully without an account or an internet connection. Data leaves your device in only these situations: <strong>Device Backup</strong> saves a copy to your own iCloud (iPhone) or Google Drive (Android) account, which we never see; you use an <strong>AI feature</strong> (AI Insights, Ask AI, voice entry or receipt scanning); you <strong>export</strong> a file yourself; or you turned on our older email <strong>Cloud Backup</strong> in an earlier version. Finzy also sends anonymous usage counts, such as "an expense was added", that never include your spending details, name or email. We show no ads, use no advertising or tracking SDKs, and never sell your data.
+    <strong>The short version:</strong> Finzy is offline-first. Every expense you log is stored on your own device and the app works fully without an account or an internet connection. Data leaves your device in only these situations: <strong>Device Backup</strong> saves a copy to your own iCloud (iPhone) or Google Drive (Android) account, which we never see; you use an <strong>AI feature</strong> (AI Insights, Ask AI, voice entry or receipt scanning); you <strong>export</strong> a file yourself; you <strong>send feedback</strong> from the app; or you turned on our older email <strong>Cloud Backup</strong> in an earlier version. Finzy also sends anonymous usage counts, such as "an expense was added", that never include your spending details, name or email. We show no ads, use no advertising or tracking SDKs, and never sell your data.
   </div>
 
   <h2>1. Summary of Data Handling</h2>
@@ -71,7 +71,12 @@
     <tr>
       <td>A random install identifier</td>
       <td>Our processing service (Cloudflare)</td>
-      <td>Only with AI requests, to enforce daily usage limits</td>
+      <td>With AI requests and feedback, to enforce daily usage limits</td>
+    </tr>
+    <tr>
+      <td>Your feedback, your email address if you add it, app version, phone model, system version, language and the random install identifier</td>
+      <td>Our processing service (Cloudflare) and then our database provider (Supabase)</td>
+      <td>Only when you tap Submit on Send Feedback</td>
     </tr>
     <tr>
       <td>A CSV file of your expenses, income, budgets and recurring expenses</td>
@@ -179,7 +184,7 @@
   <p>When you scan a receipt, the photo is resized on your device and the <strong>image is transmitted</strong> for reading, together with a list of your category names so the result can be matched to one. The photo is used for that single request. Finzy does not save the photo, add it to your library, or attach it to the expense.</p>
 
   <h3>5.6 Caching and limits</h3>
-  <p>To avoid repeating identical work, an AI response may be cached by our processing service for up to six hours, keyed by a one-way hash of the request. A random <strong>install identifier</strong> generated on your device is sent with AI requests solely to count them against a daily limit; the counter expires automatically. This identifier is not linked to your name, email or account, and is not used for advertising, profiling or tracking. The same identifier is attached to anonymous usage analytics (Section 9).</p>
+  <p>To avoid repeating identical work, an AI response may be cached by our processing service for up to six hours, keyed by a one-way hash of the request. A random <strong>install identifier</strong> generated on your device is sent with AI requests solely to count them against a daily limit; the counter expires automatically. This identifier is not linked to your name, email or account, unless you include your email address in feedback, which is stored with the same identifier (Section 8). It is never used for advertising, profiling or tracking. The same identifier is attached to anonymous usage analytics (Section 9).</p>
 
   <h3>5.7 The AI provider</h3>
   <p>Google processes this data under its own terms:</p>
@@ -202,12 +207,18 @@
   <h2>7. Notifications</h2>
   <p>If you allow notifications, Finzy schedules reminders <strong>locally on your device</strong> — for expenses you have marked as recurring, and optionally when your Monthly Rewind is ready. No push server is involved and no notification data leaves your device. You can turn notifications off at any time in your device settings.</p>
 
-  <h2>8. Data Exports</h2>
+  <h2>8. Data Exports and Feedback</h2>
+  <h3>8.1 Data exports</h3>
   <p>Export Data generates a CSV file of your expenses, income and budgets for the range you select, along with your recurring expenses, and hands it to your device's share sheet. You choose the destination. We do not receive, see or store exported files, and once a file leaves the app it is governed by the privacy practices of wherever you sent it.</p>
+
+  <h3>8.2 Feedback you send</h3>
+  <p>When you submit feedback in the app, Finzy sends your message, its type (idea, problem or other) and, only if you add it, your email address. It also sends your app version, phone model, system version, language and the random install identifier, to help understand problems and limit how many messages are sent per day. Your expenses are not included unless you type them into the message.</p>
+  <p>Feedback passes through Cloudflare and is stored with Supabase. It is used to improve Finzy, fix problems and reply if you left an email address. It is never used for advertising or sold. To prevent abuse, a scrambled form of your network address is kept for about a day.</p>
 
   <h2>9. Anonymous Usage Analytics</h2>
   <p>Release versions of Finzy send anonymous usage events to <strong>PostHog</strong>, a product analytics service, so we can see which features are used and where people get stuck. An event names what happened, such as an expense being added and how (typed, spoken, scanned or auto-logged), a screen being opened, a feature being turned on, or a setting changing (theme, language or currency). PostHog's software adds basic technical details such as your platform, app version, device model, operating system version and language.</p>
   <p>Every event is tied only to the random install identifier described in Section 5.6. Events never include amounts, notes, merchant names, receipt photos, what you say or ask, your name or your email. We never identify you in PostHog, do not look up your location from your IP address, and do not record your screen. Events are stored by PostHog in the United States under <a href="https://posthog.com/privacy" target="_blank" rel="noopener">PostHog's privacy policy</a>.</p>
+  <p>If you add your email address to feedback, it is stored with the same install identifier, so usage events from your device could be connected to you.</p>
   <h2>10. What We Do Not Do</h2>
   <ul>
     <li>We do not show advertising or work with advertising networks</li>
@@ -223,7 +234,7 @@
   <ul>
     <li><strong>Contract</strong> — to operate Cloud Backup and keep your devices in sync once you have signed in</li>
     <li><strong>Consent</strong> — for AI features, microphone, camera and notifications, each requested in-app and withdrawable at any time</li>
-    <li><strong>Legitimate interests</strong> — to keep the service secure, to prevent abuse of our AI usage limits, and to understand which features are used through anonymous usage analytics</li>
+    <li><strong>Legitimate interests</strong> — to keep the service secure, to prevent abuse of our AI usage limits, to understand which features are used through anonymous usage analytics, and to read, act on and reply to feedback</li>
   </ul>
 
   <h2>12. Your Rights</h2>
@@ -238,7 +249,7 @@
   <p>California residents: we do not sell or share personal information as those terms are defined by the CCPA/CPRA, and we do not discriminate against users who exercise their privacy rights.</p>
 
   <h2>13. International Transfers</h2>
-  <p>Our service providers — Supabase, Cloudflare, Google and PostHog — operate globally, so data processed through Cloud Backup, AI features or usage analytics may be handled on servers outside your country, including in the United States. Where required, these transfers rely on the European Commission's Standard Contractual Clauses or an equivalent safeguard offered by the provider.</p>
+  <p>Our service providers — Supabase, Cloudflare, Google and PostHog — operate globally, so data processed through Cloud Backup, AI features, feedback or usage analytics may be handled on servers outside your country, including in the United States. Where required, these transfers rely on the European Commission's Standard Contractual Clauses or an equivalent safeguard offered by the provider.</p>
 
   <h2>14. Data Retention</h2>
   <ul>
@@ -248,6 +259,7 @@
     <li><strong>AI request caches</strong> — automatically expire within hours</li>
     <li><strong>Daily usage counters</strong> — automatically expire within about a day</li>
     <li><strong>Usage analytics</strong> — kept by PostHog, tied only to the random install identifier</li>
+    <li><strong>Feedback</strong>: kept for as long as it is useful for improving Finzy or replying to you. To have it deleted sooner, email <a href="mailto:support@usefinzy.com">support@usefinzy.com</a> with the approximate date and what you wrote</li>
     <li><strong>Receipt photos and voice recordings</strong> — not retained by us at all</li>
   </ul>
 
